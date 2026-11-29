@@ -172,7 +172,7 @@ class Sheet:
         for c, col in enumerate(refs_cols):
             for r, ref in enumerate(col):
                 p = parts_by_ref[ref]
-                rot = 90 if p.lib in ("Device:R", "Device:C", "Device:C_Polarized", "Device:Polyfuse") else 0
+                rot = 90 if p.lib in ("Device:R", "Device:C", "Device:C_Polarized", "Device:Polyfuse", "Device:L") else 0
                 px, py = g(bx + x0 + c * colw), g(by + top + r * ROWH)
                 off = 3.81 if p.lib in ("Device:C", "Device:C_Polarized") else 2.54
                 self.place(p, px, py, rot, ref_xy=(px, g(py - off)), val_xy=(px, g(py + off)))

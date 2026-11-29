@@ -273,7 +273,15 @@
       },
       {
         "netclass": "Power",
-        "pattern": "+5V_IN"
+        "pattern": "+12V_IN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+12V_SW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+12V_F"
       },
       {
         "netclass": "Power",
@@ -281,7 +289,7 @@
       },
       {
         "netclass": "Power",
-        "pattern": "+12V_IN"
+        "pattern": "+12V_TELA"
       },
       {
         "netclass": "Power",
@@ -290,6 +298,10 @@
       {
         "netclass": "Power",
         "pattern": "+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "BUCK_SW"
       },
       {
         "netclass": "Medium",

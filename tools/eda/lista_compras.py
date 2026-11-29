@@ -18,14 +18,14 @@ from designs import COMEL_PTH_PARTS  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 
 ETAPAS = [
-    ("1", "Energia 5 V", "J10 F2 D3 C13 C14 R29 D5"),
+    ("1", "Energia (fonte única de 12 V)", "J10 JP2 F2 D8 D4 C15 C16 R30 D6 U4 L1 D7 C13 C14 D3 R29 D5"),
     ("2", "Pico", "U1 D1 C10 C11 C12 R28 D2 SW1"),
     ("3", "Vídeo VGA (monitor)", "R1 R2 R3 R4 R5 R6 R7 R8 R9 R10 J15"),
     ("4", "Teclado USB", "R11 R12 R13 R14 F1 C17 J2 J8"),
     ("5", "Som", "R20 R21 R22 C7 C8 C9 J6"),
     ("6", "microSD", "J5"),
     ("7", "Joystick", "R23 R24 R25 R26 R27 J7"),
-    ("8", "12 V e tela de 7\" (opcional)", "F3 D4 C15 C16 R30 D6 J12 J1"),
+    ("8", "Tela de 7\" (opcional)", "F3 J12 J1"),
     ("9", "Serial da TSDA (opcional)", "J3 JP1 J11 U2 C1 C2 C3 C4 C5 J4"),
     ("10", "Caixa e acabamento", "J13 J14 R31"),
 ]
@@ -35,7 +35,9 @@ FORA = {
     "0": [("Placa COMEL PTH fabricada (Gerbers em hardware/comel-pth/fab), 2 camadas, 1,6 mm", "1"),
           ("Ferro de solda 30 a 60 W com ponta fina, estanho 0,8 mm com fluxo, sugador ou malha", "1"),
           ("Multímetro", "1")],
-    "1": [("Fonte 5 V / 2 A para os testes (qualquer fonte estável; a RD-35A entra na etapa 10)", "1")],
+    "1": [("Fonte 12 V / 2 A com plug P4 5,5 × 2,1 mm, centro positivo (a única fonte do projeto)", "1"),
+          ("Jumper 2,54 mm para o JP2 (enquanto não houver chave no painel)", "1"),
+          ("Dissipador para TO-220 pequeno + pasta térmica (recomendado para o U4)", "1")],
     "2": [("Barra de pinos fêmea 1×20, 2,54 mm (soquete do Pico)", "2"),
           ("Barra de pinos macho 1×20, 2,54 mm (se o Pico vier sem pinos)", "2"),
           ("Cabo micro-USB de dados (gravar o firmware)", "1")],
@@ -54,23 +56,27 @@ FORA = {
     "9": [("Soquete DIP-16 (se for montar o MAX3232)", "1"),
           ("Jumper 2,54 mm para o JP1", "1"),
           ("Cabos JST-XH 2 e 3 vias até a TSDA 4011R1", "2")],
-    "10": [("Fonte Mean Well RD-35A (5 V 4 A + 12 V 1 A)", "1"),
-           ("Módulo IEC C14 com chave e porta-fusível + fusível 1 A 5×20 + cabo de força", "1"),
+    "10": [("Chave gangorra KCD1 2 terminais (recorte 19 × 13 mm) + 2 jumpers fêmea até o JP2", "1"),
            ("LED vermelho 5 mm + cabo JST-XH 2 vias (painel da frente)", "1"),
            ("Chapa de MDF ou acrílico 3 mm, 600 × 400 mm (corte a laser)", "2"),
-           ("Espaçadores M3 de 8 mm + parafusos M3 (placa, fonte, TSDA, tela)", "1 kit")],
+           ("Espaçadores M3 de 8 mm + parafusos M3 (placa, TSDA, tela)", "1 kit")],
 }
 
 # Nome de loja para os conectores e peças que não são R, C ou LED
 PECA = {
-    "J10": "Borne KRE 4 vias, passo 5,08 mm (ou 2 bornes de 2 vias lado a lado)",
+    "J10": "Jack P4 fêmea 90° para placa, 5,5 × 2,1 mm (tipo DC-005, 3 terminais)",
+    "JP2": "Barra de pinos macho 1×2, 2,54 mm",
+    "D8": "Diodo Schottky 1N5822 (3 A 40 V)",
+    "D7": "Diodo Schottky 1N5822 (3 A 40 V)",
+    "U4": "CI regulador LM2596T-5.0 (TO-220 de 5 terminais)",
+    "L1": "Indutor de potência 33 µH 3 A radial (Ø até 12 mm, passo 5 mm)",
     "U1": "Raspberry Pi Pico 2 (RP2350) ou Raspberry Pi Pico (RP2040); a versão W também serve",
     "D1": "Diodo Schottky 1N5819 (1 A 40 V)",
     "D3": "Diodo TVS P6KE6.8CA",
     "D4": "Diodo TVS P6KE15CA",
     "F1": "Fusível PTC rearmável radial 1,1 A",
-    "F2": "Fusível PTC rearmável radial 2 A",
-    "F3": "Fusível PTC rearmável radial 1,1 A",
+    "F2": "Fusível PTC rearmável radial 2 A (entrada de 12 V)",
+    "F3": "Fusível PTC rearmável radial 1,1 A (saída da tela)",
     "SW1": "Chave táctil 6×6 mm, 4 terminais",
     "J15": "Conector VGA DB15 fêmea 90° para placa (3 fileiras, com abas de fixação)",
     "J1": "Conector box header IDC macho 2×5 (10 pinos), 2,54 mm",
@@ -97,6 +103,11 @@ DICAS = {
     "RXEF200": "PTC rearmável 2 A (MF-R200 / RXEF200)",
     "P6KE6.8CA": "TVS bidirecional 600 W (P6KE6V8CA)",
     "P6KE15CA": "TVS bidirecional 600 W",
+    "LM2596T-5.0": "versão 5.0 fixa (não a ADJ); com dissipador se passar de 1 A",
+    "1N5822": "3 A; 1N5820 ou SR360 servem",
+    "33u/3A": "corrente de 3 A ou mais",
+    "470u/16V": "105 °C, baixa ESR",
+    "470u/25V": "105 °C, baixa ESR",
     "MAX3232": "MAX3232CPE (DIP-16), 3,3 V",
 }
 
@@ -124,6 +135,8 @@ def main():
             val = p.value if fp.startswith(("R_", "C_", "CP_", "LED", "D_")) or r.startswith(("F", "U2")) else ""
             if r == "U1":
                 val = "Pico 2 ou Pico"
+            if r in ("U4", "L1", "D7", "D8"):
+                val = p.value
             grupos.setdefault((val, desc), []).append(r)
         for (val, desc), rs in grupos.items():
             linhas.append([etapa, nome, len(rs), val, desc, DICAS.get(val, ""), " ".join(rs), ""])

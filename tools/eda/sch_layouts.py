@@ -1,7 +1,7 @@
 """Disposição dos blocos funcionais nas folhas A3 das duas placas."""
 from pathlib import Path
 
-from designs import COMEL_PARTS, COMEL_PTH_PARTS
+from designs import COMEL_PARTS, COMEL_PTH_PARTS, COMEL_PTH_PWR_FLAGS
 from gen_schematic import Sheet, g
 
 COMPANY = "Marcos Santos · github.com/aragonxpd154"
@@ -12,10 +12,33 @@ def build_comel_pth(out: Path):
                 "COMEL PTH — Commodore 64 em Pico 2 ligado à TSDA 4011R1 (só furo passante)")
 
 
+def _energia_rd35a(s, P):
+    """Coluna da energia da COMEL SMD: Mean Well RD-35A com 5 V e 12 V separados."""
+    x, y = s.block("ENTRADA · J10 (Mean Well RD-35A)", 415, 20, 165, 70, [
+        "1 +5 V · 2 COM · 3 +12 V · 4 COM — borne na borda da frente, entrada dos fios para fora",
+        "Carga mínima da RD-35A: 0,3 A no 5 V e 0,2 A no 12 V",
+    ])
+    jx, jy = g(x + 82), g(y + 30)
+    s.place(P["J10"], jx, jy, 0, ref_xy=(jx, g(jy - 10.16)), val_xy=(jx, g(jy + 12.7)))
+    for i, n in enumerate(["+5V_IN", "+12V_IN", "VSYS", "GND"]):
+        s.flag(n, x + 15.24 + i * 22.86, y + 48.26)
+
+    x, y = s.block("TRILHO 5 V · F2 2 A · D3 TVS", 415, 95, 165, 75, [
+        "TVS (D3) grampeia surtos · polyfuse rearma sozinho · R31 alimenta o LED da frente",
+    ])
+    s.column_parts(P, [["F2", "D3", "C13"], ["C14", "R29", "D5"], ["R31"]], x, y, top=17.78, x0=25.4, colw=48.26)
+
+    x, y = s.block("TRILHO 12 V · F3 1 A · D4 TVS", 415, 175, 165, 75, [
+        "Somente a tela de 7\" usa o 12 V (backlight ≈ 0,5 A)",
+    ])
+    s.column_parts(P, [["F3", "D4", "C15"], ["C16", "R30", "D6"]], x, y, top=17.78, x0=25.4, colw=48.26)
+
+
 def build_comel(out: Path, name="comel", parts=COMEL_PARTS,
                 title="COMEL — Commodore 64 em Pico 2 ligado à TSDA 4011R1 (placa única)"):
+    energia = "fonte única de 12 V (P4) com conversor de 5 V" if any(p.ref == "U4" for p in parts) else "energia da RD-35A"
     s = Sheet(name, title, [
-        "Pico 2 (RP2350) emulando o C64 · VGA RGB332 · 2 × USB host · microSD · áudio · joystick · serial até a TSDA · energia da RD-35A",
+        "Pico 2 (RP2350) ou Pico (RP2040) emulando o C64 · VGA RGB332 · 2 × USB host · microSD · áudio · joystick · serial até a TSDA · " + energia,
         "U2, C1–C5 e J4 só são montados se o CN3 da TSDA for RS-232 (JP1 em 2-3)",
         "Licença GPL-3.0 · github.com/aragonxpd154/comel-computer",
     ], paper="A2")
@@ -117,28 +140,37 @@ def build_comel(out: Path, name="comel", parts=COMEL_PARTS,
     sx, sy = g(x + 99), g(y + 25.4)
     s.place(P["SW1"], sx, sy, 90, ref_xy=(g(sx + 3.81), g(sy - 1.27)), val_xy=(g(sx + 3.81), g(sy + 1.27)))
 
-    # ---------- Coluna da energia (RD-35A)
-    x, y = s.block("ENTRADA · J10 (Mean Well RD-35A)", 415, 20, 165, 70, [
-        "1 +5 V · 2 COM · 3 +12 V · 4 COM — borne na borda da frente, entrada dos fios para fora",
-        "Carga mínima da RD-35A: 0,3 A no 5 V e 0,2 A no 12 V",
-    ])
-    jx, jy = g(x + 82), g(y + 30)
-    s.place(P["J10"], jx, jy, 0, ref_xy=(jx, g(jy - 10.16)), val_xy=(jx, g(jy + 12.7)))
-    for i, n in enumerate(["+5V_IN", "+12V_IN", "VSYS", "GND"]):
-        s.flag(n, x + 15.24 + i * 22.86, y + 48.26)
+    # ---------- Coluna da energia
+    if pth:                                             # fonte única de 12 V e conversor de 5 V na placa
+        x, y = s.block("ENTRADA ÚNICA 12 V · J10 (P4) → JP2 → F2 → D8", 415, 20, 165, 70, [
+            "Fonte 12 V ≥ 2 A, plug P4 5,5 × 2,1 mm, centro positivo · JP2: jumper ou chave do painel",
+            "D8 bloqueia a fonte invertida · F2 (2 A) rearma sozinho · D4 grampeia surtos no 12 V",
+        ])
+        jx, jy = g(x + 22.86), g(y + 30.48)
+        s.place(P["J10"], jx, jy, 0, ref_xy=(jx, g(jy - 7.62)), val_xy=(jx, g(jy + 7.62)))
+        jx = g(x + 60.96)
+        s.place(P["JP2"], jx, jy, 0, ref_xy=(jx, g(jy - 6.35)), val_xy=(jx, g(jy + 6.35)))
+        s.column_parts(P, [["F2"], ["D8"]], x, y, top=30.48, x0=96.52, colw=35.56)
+        for i, n in enumerate(COMEL_PTH_PWR_FLAGS):
+            s.flag(n, x + 15.24 + i * 22.86, y + 50.8)
 
-    x, y = s.block("TRILHO 5 V · F2 2 A · D3 TVS", 415, 95, 165, 75, [
-        "TVS (D3) grampeia surtos · polyfuse rearma sozinho · R31 alimenta o LED da frente",
-    ])
-    s.column_parts(P, [["F2", "D3", "C13"], ["C14", "R29", "D5"], ["R31"]], x, y, top=17.78, x0=25.4, colw=48.26)
+        x, y = s.block("TRILHO 12 V · D4 TVS · F3 → tela", 415, 95, 165, 75, [
+            "Só a tela de 7\" (J12, via F3 de 1,1 A) e a entrada do conversor usam o 12 V",
+        ])
+        s.column_parts(P, [["D4", "C15", "C16"], ["R30", "D6"], ["F3"]], x, y, top=17.78, x0=25.4, colw=48.26)
 
-    x, y = s.block("TRILHO 12 V · F3 1 A · D4 TVS", 415, 175, 165, 75, [
-        "Somente a tela de 7\" usa o 12 V (backlight ≈ 0,5 A)",
-    ])
-    s.column_parts(P, [["F3", "D4", "C15"], ["C16", "R30", "D6"]], x, y, top=17.78, x0=25.4, colw=48.26)
+        x, y = s.block("CONVERSOR 5 V · U4 LM2596T-5.0 (buck 3 A)", 415, 175, 165, 100, [
+            "12 V → 5 V com ~85 % de eficiência · ON/OFF (5) no GND = sempre ligado · FB (4) no +5V",
+            "L1 33 µH 3 A · D7 1N5822 · C13 470 µF baixa ESR · D3 grampeia o 5 V se o conversor falhar",
+        ])
+        ux, uy = g(x + 33.02), g(y + 30.48)
+        s.place(P["U4"], ux, uy, 0, ref_xy=(ux, g(uy - 8.89)), val_xy=(g(ux + 15.24), g(uy + 10.16)))
+        s.column_parts(P, [["L1", "D7"], ["C13", "C14", "D3"], ["R29", "D5", "R31"]], x, y, top=53.34, x0=25.4, colw=48.26)
+    else:
+        _energia_rd35a(s, P)
 
     x, y = s.block("SAÍDAS DE ENERGIA · JST-XH 2 vias", 15, 280, 390, 60, [
-        "J11 → CN2 da TSDA (cabo conforme a pinagem medida) · J12 → controladora da tela · J13 → 5 V auxiliar · J14 → LED da frente",
+        "J11 → CN2 da TSDA (cabo conforme a pinagem medida) · J12 → controladora da tela (12 V) · J13 → 5 V auxiliar · J14 → LED da frente",
     ])
     for i, j in enumerate(["J11", "J12", "J13", "J14"]):
         jx, jy = g(x + 40 + i * 95), g(y + 25)

@@ -14,7 +14,9 @@ ligam e testam sozinhas**: dá para comprar as peças aos poucos, montar uma par
 - Mesmo circuito e **mesmos pinos do Pico**: o firmware é o mesmo da COMEL SMD.
 - Aceita o **Raspberry Pi Pico 2 (RP2350)** ou o **Raspberry Pi Pico (RP2040)** - ver [pico-rp2040.md](pico-rp2040.md).
 - **Saída VGA para monitor comum** (J15, DB15 fêmea na borda traseira), além do cabo para a tela de 7" (J1).
-- DRC 0 violações, 0 conexões pendentes, netlist conferido com o `designs.py` (66 redes / 232 conexões).
+- **Uma fonte só:** 12 V externa com plug P4. A placa gera os 5 V com um conversor LM2596 e a tela usa os 12 V direto.
+  Nenhuma tensão de rede (127/220 V) dentro da caixa.
+- DRC 0 violações, 0 conexões pendentes, netlist conferido com o `designs.py` (69 redes / 244 conexões).
 
 ---
 
@@ -23,6 +25,7 @@ ligam e testam sozinhas**: dá para comprar as peças aos poucos, montar uma par
 - [Imagens](#imagens)
 - [O que muda em relação à COMEL SMD](#o-que-muda-em-relação-à-comel-smd)
 - [Monitor VGA ou tela de 7"](#monitor-vga-ou-tela-de-7)
+- [A fonte única de 12 V](#a-fonte-única-de-12-v)
 - [Lista de compras por etapa](#lista-de-compras-por-etapa)
 - [Montagem e teste, etapa por etapa](#montagem-e-teste-etapa-por-etapa)
 - [Conectores](#conectores)
@@ -39,7 +42,7 @@ ligam e testam sozinhas**: dá para comprar as peças aos poucos, montar uma par
 <td width="50%"><img src="images/comel-pth-top.png"></td>
 <td width="50%"><img src="images/comel-pth-montagem-3d.png"></td>
 </tr>
-<tr><td align="center"><sub>Face de cima, renderizada a partir dos Gerbers</sub></td><td align="center"><sub>Placa na caixa de 270 mm, com a fonte e a TSDA</sub></td></tr>
+<tr><td align="center"><sub>Face de cima, renderizada a partir dos Gerbers</sub></td><td align="center"><sub>Placa na caixa de 270 mm, com a TSDA</sub></td></tr>
 </table>
 
 <p align="center"><img src="images/comel-pth-schematic.png" alt="Esquemático da COMEL PTH" width="100%"></p>
@@ -61,6 +64,8 @@ ligam e testam sozinhas**: dá para comprar as peças aos poucos, montar uma par
 | Diodo do VSYS | SS34 | **1N5819** |
 | MAX3232 (opcional) | SOIC-16 | **DIP-16 em soquete** |
 | Jumper TTL / RS-232 | de solda | **barra 1×3 com jumper** |
+| Alimentação | Mean Well RD-35A (5 V + 12 V) dentro da caixa, borne de 4 vias | **uma fonte externa de 12 V no jack P4**; os 5 V saem de um **LM2596T-5.0** na placa |
+| Liga/desliga | chave do módulo IEC | **chave gangorra no painel**, ligada ao JP2 (ou um jumper) |
 | VGA | só para a tela de 7" | tela de 7" **e** monitor comum (J15) |
 | Montagem SMT na JLCPCB | sim | não precisa: tudo à mão |
 
@@ -76,8 +81,30 @@ Os dois conectores de vídeo estão **em paralelo**:
 **Use um ou o outro, nunca os dois juntos.** O DAC de resistores foi calculado para uma carga de 75 Ω; com duas cargas, a
 tensão cai pela metade e a imagem fica escura.
 
-Com o monitor, a tela de 7" e todo o trilho de 12 V (etapa 8) são opcionais: **uma fonte de 5 V basta para ter o C64
-funcionando.**
+Com o monitor, a tela de 7" (etapa 8) é opcional. **A mesma fonte de 12 V alimenta tudo, com ou sem a tela.**
+
+---
+
+## A fonte única de 12 V
+
+```
+fonte 12 V ── J10 (P4) ── JP2 (chave) ── F2 2 A ── D8 1N5822 ──┬── +12 V ── F3 1,1 A ── J12 (tela de 7")
+                                                               │
+                                                               └── U4 LM2596T-5.0 ── L1 33 µH ── +5 V (Pico, USB, microSD, TSDA)
+```
+
+- **Fonte:** 12 V com pelo menos **2 A**, plug P4 **5,5 × 2,1 mm** com o **centro positivo** (o padrão das fontes
+  de roteador, câmera e fita de LED). Uma fonte "colmeia" de 12 V também serve, com um rabicho P4.
+- **JP2 (CHAVE):** com um jumper, a placa liga assim que a fonte é conectada. Na caixa, os dois pinos vão para a chave
+  gangorra do painel traseiro.
+- **D8 (1N5822):** se a fonte tiver a polaridade invertida, nada liga e nada queima.
+- **F2 (2 A):** polyfuse; se houver curto, ele abre e volta sozinho depois de esfriar.
+- **D4 / D3 (TVS):** grampeiam surtos no 12 V e no 5 V. O D3 também protege o Pico se o conversor falhar.
+- **U4 (LM2596T-5.0):** conversor chaveado de 12 V para 5 V, até 3 A, com eficiência de cerca de 85 %. No consumo
+  normal do COMEL (abaixo de 1 A) ele esquenta pouco, mas um **dissipador pequeno para TO-220** é recomendado,
+  principalmente com a TSDA ligada no J11. Há espaço livre na placa, logo abaixo dele.
+- **Consumo estimado:** Pico, teclado, microSD e áudio ficam abaixo de 0,5 A no 5 V. A TSDA e o backlight da tela de 7"
+  (cerca de 0,5 A no 12 V) são as maiores cargas. Uma fonte de 2 A sobra.
 
 ---
 
@@ -100,18 +127,27 @@ A lista completa, com as referências e uma coluna para marcar o que já foi com
 | 1 | Ferro de solda de 30 a 60 W com ponta fina, estanho 0,8 mm com fluxo, sugador ou malha dessoldadora |
 | 1 | Multímetro |
 
-### Etapa 1 - energia 5 V
+### Etapa 1 - energia (fonte única de 12 V)
 
 | Qtd | Peça | Ref. |
 |:---:|---|---|
-| 1 | Borne KRE 4 vias, passo 5,08 mm (ou 2 de 2 vias lado a lado) | J10 |
+| 1 | Jack P4 fêmea 90° para placa, 5,5 × 2,1 mm (tipo DC-005, 3 terminais) | J10 |
+| 1 | Barra de pinos macho 1×2 + jumper | JP2 |
 | 1 | Fusível PTC rearmável radial 2 A (RXEF200 / MF-R200) | F2 |
+| 2 | Diodo Schottky 1N5822 (3 A) | D7, D8 |
+| 1 | Diodo TVS P6KE15CA | D4 |
 | 1 | Diodo TVS P6KE6.8CA | D3 |
-| 1 | Capacitor eletrolítico 220 µF / 16 V | C13 |
-| 1 | Capacitor cerâmico 100 nF (104) | C14 |
+| 1 | CI regulador **LM2596T-5.0** (TO-220 de 5 terminais; a versão 5.0, não a ADJ) | U4 |
+| 1 | Indutor de potência 33 µH / 3 A radial (Ø até 12 mm) | L1 |
+| 1 | Capacitor eletrolítico 470 µF / 25 V, 105 °C, baixa ESR | C15 |
+| 1 | Capacitor eletrolítico 470 µF / 16 V, 105 °C, baixa ESR | C13 |
+| 2 | Capacitor cerâmico 100 nF (104) | C14, C16 |
 | 1 | Resistor 1 kΩ | R29 |
+| 1 | Resistor 2,2 kΩ | R30 |
 | 1 | LED verde 5 mm | D5 |
-| 1 | Fonte 5 V / 2 A para os testes (fora da placa) | - |
+| 1 | LED amarelo 5 mm | D6 |
+| 1 | Dissipador pequeno para TO-220 + pasta térmica (recomendado) | - |
+| 1 | **Fonte 12 V / 2 A com plug P4 5,5 × 2,1 mm, centro positivo** (a única fonte do projeto) | - |
 
 ### Etapa 2 - Pico
 
@@ -180,16 +216,11 @@ A lista completa, com as referências e uma coluna para marcar o que já foi com
 | 1 | Conector DB9 macho 90° para placa (com abas de fixação) | J7 |
 | 1 | Joystick Atari / C64 (DB9) | - |
 
-### Etapa 8 - 12 V e tela de 7" (opcional com monitor)
+### Etapa 8 - tela de 7" (opcional com monitor)
 
 | Qtd | Peça | Ref. |
 |:---:|---|---|
 | 1 | Fusível PTC rearmável radial 1,1 A | F3 |
-| 1 | Diodo TVS P6KE15CA | D4 |
-| 1 | Capacitor eletrolítico 100 µF / 25 V | C15 |
-| 1 | Capacitor cerâmico 100 nF (104) | C16 |
-| 1 | Resistor 2,2 kΩ | R30 |
-| 1 | LED amarelo 5 mm | D6 |
 | 1 | Conector JST-XH 2 vias (B2B-XH-A) | J12 |
 | 1 | Conector box header IDC macho 2×5 | J1 |
 | 1 | Tela de 7" 800×480 com controladora PCB800099, cabo flat 10 vias com 2 IDC, cabo JST-XH 2 vias | - |
@@ -212,8 +243,7 @@ A lista completa, com as referências e uma coluna para marcar o que já foi com
 |:---:|---|---|
 | 2 | Conector JST-XH 2 vias (B2B-XH-A) | J13, J14 |
 | 1 | Resistor 330 Ω | R31 |
-| 1 | Fonte Mean Well RD-35A (5 V 4 A + 12 V 1 A) | - |
-| 1 | Módulo IEC C14 com chave e porta-fusível, fusível 1 A 5×20, cabo de força | - |
+| 1 | Chave gangorra KCD1 de 2 terminais (recorte 19 × 13 mm) + 2 fios com conector fêmea para o JP2 | - |
 | 1 | LED vermelho 5 mm + cabo JST-XH 2 vias (painel da frente) | - |
 | 2 | Chapas de MDF ou acrílico 3 mm, 600 × 400 mm, para corte a laser | - |
 | 1 | Kit de espaçadores M3 de 8 mm e parafusos M3 | - |
@@ -237,15 +267,19 @@ A lista completa, com as referências e uma coluna para marcar o que já foi com
 - Os pontos de teste: **TP1** +5 V · **TP2** +3,3 V · **TP3** GND · **TP4** HSYNC · **TP5** TX da serial ·
   **TP6** RX da serial · **TP7** +12 V.
 
-### Etapa 1 - energia 5 V
+### Etapa 1 - energia (fonte única de 12 V)
 
-Solde R29, D3, C14, F2, D5, C13 e o borne J10.
+Solde, nesta ordem: R29, R30, D7, D8, D3, D4 (o 1N5822 é grosso: a faixa vai do lado do **K**), C14, C16, JP2, F2,
+D5, D6, L1, C13, C15, o LM2596 (**U4**, com a face de metal virada para o lado marcado na serigrafia; parafuse o
+dissipador antes de soldar) e por último o jack **J10**. Coloque o **jumper no JP2**.
 
 **Teste:**
-1. Antes de ligar, meça a resistência entre TP1 e TP3: o valor sobe enquanto o C13 carrega e fica alto. Se ficar perto
-   de 0 Ω, há curto: procure ponte de solda.
-2. Ligue a fonte de 5 V no J10: **pino 1 = +5 V, pino 2 = COM** (a serigrafia mostra `+5V COM +12V COM`).
-3. O LED verde **D5** acende. Meça **4,8 a 5,2 V** entre TP1 e TP3.
+1. Antes de ligar, meça a resistência entre TP7 (+12 V) e TP3 (GND) e entre TP1 (+5 V) e TP3: o valor sobe enquanto
+   os capacitores carregam e fica alto. Se ficar perto de 0 Ω, há curto: procure ponte de solda.
+2. **Ainda sem o Pico**, ligue a fonte de 12 V no P4. Acendem o LED amarelo **D6** (12 V) e o verde **D5** (5 V).
+3. Meça **11 a 12,5 V** entre TP7 e TP3 e **4,9 a 5,2 V** entre TP1 e TP3.
+4. Se o D6 não acender, a fonte pode estar com a polaridade invertida (o D8 bloqueia, não queima nada) ou o jumper do
+   JP2 está faltando. Se o D6 acende e o D5 não, confira o U4, o L1 e o D7.
 
 ### Etapa 2 - Pico
 
@@ -257,7 +291,7 @@ o Pico nelas, coloque o conjunto na placa, solde um pino de cada ponta, confira 
    `firmware/bin/comel.uf2` (Pico 2) ou `firmware/bin/comel-rp2040.uf2` (Pico RP2040) para o disco que aparece.
    Passo a passo em [pico-rp2040.md](pico-rp2040.md#gravar-o-firmware-no-pico-rp2040).
 2. Encaixe o Pico com o **USB virado para a borda esquerda da placa**, como no desenho da serigrafia (que marca o USB).
-3. Ligue a fonte: D5 e o LED verde **D2** (3,3 V) acendem. Meça **3,2 a 3,4 V** entre TP2 e TP3.
+3. Ligue a fonte de 12 V: D6, D5 e o LED verde **D2** (3,3 V) acendem. Meça **3,2 a 3,4 V** entre TP2 e TP3.
 4. O botão SW1 reinicia o Pico.
 
 ### Etapa 3 - vídeo VGA
@@ -305,12 +339,12 @@ Solde R23 a R27 e o DB9 **J7**.
 programa mostra a porta: `10 PRINT PEEK(56320):GOTO 10` (127 solto, 126 cima, 125 baixo, 123 esquerda, 119 direita,
 111 tiro).
 
-### Etapa 8 - 12 V e tela de 7" (opcional)
+### Etapa 8 - tela de 7" (opcional)
 
-Solde R30, D4, C16, F3, D6, C15, J12 e o IDC **J1**.
+Solde F3, J12 e o IDC **J1**.
 
 **Teste:**
-1. Fonte de 12 V nos pinos **3 (+12 V) e 4 (COM)** do J10. O LED amarelo **D6** acende; meça 11,5 a 12,5 V entre TP7 e TP3.
+1. Com a fonte ligada, meça 11 a 12,5 V entre os pinos 1 e 2 do J12.
 2. Cabo flat do J1 até a entrada VGA (J4) da controladora PCB800099 e cabo JST-XH do J12 até a entrada de 12 V dela.
 3. **Desligue o monitor do J15** e ligue: a imagem aparece na tela de 7".
 
@@ -327,9 +361,10 @@ O J11 dá 5 V para a TSDA. A pinagem do CN2 e do CN3 da TSDA ainda precisa ser m
 
 Solde R31, J13 e J14. Corte a caixa ([abaixo](#caixa)), fixe a placa com espaçadores de 8 mm e ligue:
 
-- **RD-35A → J10**: V1 (+5 V) no pino 1, COM no 2, V2 (+12 V) no 3, COM no 4.
-- **IEC → RD-35A**: fase, neutro e terra (FG). ⚠️ **Rede elétrica de 127/220 V**: faça essa parte com a tomada
-  desligada, isole os terminais com espaguete termorretrátil e feche a caixa antes de ligar.
+- **Chave LIGA → JP2**: tire o jumper do JP2 e ligue os dois terminais da chave gangorra aos dois pinos dele (não
+  há polaridade). A chave corta só os 12 V, então funciona com qualquer fonte.
+- **Fonte de 12 V**: entra pelo furo "12 V 2 A" do painel traseiro, direto no P4 da placa. Não há rede elétrica dentro
+  da caixa.
 - **J14 → LED vermelho do painel** (anodo no pino 1; o resistor de 330 Ω já está na placa).
 - **J13** é uma saída de 5 V livre (ventoinha, fita de LED...).
 
@@ -347,8 +382,9 @@ Solde R31, J13 e J14. Corte a caixa ([abaixo](#caixa)), fixe a placa com espaça
 | J5 | Barra 1×6 "módulo microSD" | GND · 5V · MISO · MOSI · SCK · CS |
 | J6 | JST-XH 3 "AUDIO" | 1 e 2 áudio (ponta e anel do P2) · 3 GND (corpo) |
 | J7 | DB9 macho | 1 cima · 2 baixo · 3 esquerda · 4 direita · 6 tiro · 8 GND |
-| J10 | Borne 5,08 mm, 4 vias | 1 +5 V · 2 COM · 3 +12 V · 4 COM |
-| J11 · J12 · J13 · J14 | JST-XH 2 | 1 tensão · 2 GND: TSDA 5 V · tela 12 V · auxiliar 5 V · LED da frente (com 330 Ω) |
+| J10 | Jack P4 5,5 × 2,1 mm | centro +12 V · corpo GND (fonte de 12 V, 2 A) |
+| JP2 | Barra 1×2 | jumper = sempre ligado · ou os 2 fios da chave LIGA do painel |
+| J11 · J13 · J12 · J14 | JST-XH 2 | 1 tensão · 2 GND: TSDA 5 V · auxiliar 5 V · tela 12 V · LED da frente (com 330 Ω) |
 | JP1 | Barra 1×3 + jumper | 1-2 TTL · 2-3 RS-232 (MAX3232) |
 
 | Característica | Valor |
@@ -357,8 +393,8 @@ Solde R31, J13 e J14. Corte a caixa ([abaixo](#caixa)), fixe a placa com espaça
 | Camadas | 2 · FR-4 1,6 mm · cobre 1 oz · HASL ou ENIG |
 | Montagem | 100 % furo passante, face de cima |
 | Regras | trilha/isolação 0,25 / 0,2 mm · via 0,6 / 0,3 mm |
-| Classes | `Power` 1,0 mm (GND, +5V, +5V_IN, +12V, +12V_IN, VSYS, +3V3) · `Medium` 0,5 mm (VBUS das USB) |
-| Verificação | DRC 0 violações · 0 conexões pendentes · netlist = `designs.py` (66 redes / 232 conexões) |
+| Classes | `Power` 1,0 mm (GND, +5V, +12V e a entrada, VSYS, +3V3, nó do conversor) · `Medium` 0,5 mm (VBUS das USB) |
+| Verificação | DRC 0 violações · 0 conexões pendentes · netlist = `designs.py` (69 redes / 244 conexões) |
 
 ---
 
@@ -402,7 +438,8 @@ posição dos componentes, STEP 3D, esquemático e desenho de montagem em PDF.
 
 ## Caixa
 
-A caixa da PTH é a mesma da COMEL, **40 mm mais larga** (270 × 128 × 190 mm), em 2 chapas de 600 × 400 mm:
+A caixa da PTH é a mesma da COMEL, **40 mm mais larga** (270 × 128 × 190 mm), em 2 chapas de 600 × 400 mm, e **sem
+fonte dentro**: a fonte de 12 V fica do lado de fora.
 
 ```bash
 make case                         # gera as duas versões
@@ -411,6 +448,6 @@ python3 case/gerar_carcaca.py --pth   # só a PTH, em case/saida-pth/
 
 <p align="center"><img src="images/comel-pth-montagem-3d-traseira.png" alt="Painel traseiro da caixa PTH" width="70%"></p>
 
-O painel traseiro tem os recortes das 2 USB, joystick, **VGA**, áudio (P2 de painel), RS-232 e rede da TSDA e a tomada
-IEC. O módulo microSD fica preso no piso da caixa, com o cartão saindo por uma fenda na lateral esquerda. Detalhes em
+O painel traseiro tem os recortes das 2 USB, joystick, **VGA**, áudio (P2 de painel), **P4 de 12 V**, chave **LIGA**,
+RS-232 e rede da TSDA. O módulo microSD fica preso no piso da caixa, com o cartão saindo por uma fenda na lateral esquerda. Detalhes em
 [`case/README.md`](../case/README.md).

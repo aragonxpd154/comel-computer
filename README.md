@@ -178,12 +178,15 @@ Brasil: resistores de 1/4 W, capacitores de disco e eletrolíticos, LEDs de 5 mm
 e DB9/DB15 de 90°, módulo microSD comum. A placa tem **160 × 100 mm** e o firmware é o mesmo.
 
 - **VGA para monitor (J15):** DB15 fêmea na borda traseira, em paralelo com o cabo da tela de 7" (J1). Use um ou outro.
-  Com monitor, o 12 V e a tela são opcionais: uma fonte de 5 V liga o C64.
-- **Montagem em 10 etapas**, cada uma com o seu teste: energia, Pico, vídeo, teclado, som, microSD, joystick, 12 V e
-  tela, serial da TSDA, caixa.
+  Com monitor, a tela de 7" é opcional.
+- **Uma fonte só:** 12 V externa com plug P4 (centro positivo, 2 A). A placa gera os 5 V com um **LM2596T-5.0**
+  (até 3 A) e a tela usa os 12 V direto. Proteção contra fonte invertida (1N5822), polyfuse e TVS; chave LIGA no
+  painel traseiro. **Sem 127/220 V dentro da caixa** e sem a RD-35A.
+- **Montagem em 10 etapas**, cada uma com o seu teste: energia (12 V e conversor de 5 V), Pico, vídeo, teclado, som,
+  microSD, joystick, tela de 7", serial da TSDA, caixa.
 - **Lista de compras por etapa** em [`comel-pth-lista-de-compras.csv`](hardware/comel-pth/fab/comel-pth-lista-de-compras.csv),
   para comprar aos poucos.
-- Caixa própria de 270 mm (`python3 case/gerar_carcaca.py --pth`).
+- Caixa própria de 270 mm, sem fonte dentro (`python3 case/gerar_carcaca.py --pth`).
 
 Guia completo: **[`docs/comel-pth.md`](docs/comel-pth.md)**.
 
@@ -248,7 +251,7 @@ e um relé Axicom P2 de contato seco. Análise completa, pinagem do DB9 e o que 
 | Placa | Posições | Linhas de compra | Arquivos |
 |---|:---:|:---:|---|
 | COMEL | 85 | 46 | [BOM](hardware/comel/fab/comel-bom.csv) · [por referência](hardware/comel/fab/comel-parts.csv) · [pick-and-place](hardware/comel/fab/comel-pos.csv) |
-| COMEL PTH | 80 | 47 | [BOM](hardware/comel-pth/fab/comel-pth-bom.csv) · [por referência](hardware/comel-pth/fab/comel-pth-parts.csv) · [**lista de compras por etapa**](hardware/comel-pth/fab/comel-pth-lista-de-compras.csv) |
+| COMEL PTH | 85 | 52 | [BOM](hardware/comel-pth/fab/comel-pth-bom.csv) · [por referência](hardware/comel-pth/fab/comel-pth-parts.csv) · [**lista de compras por etapa**](hardware/comel-pth/fab/comel-pth-lista-de-compras.csv) |
 
 Para a montagem SMT da JLCPCB há os dois arquivos já no formato dela: [`comel-jlcpcb-bom.csv`](hardware/comel/fab/comel-jlcpcb-bom.csv)
 (BOM) e [`comel-jlcpcb-cpl.csv`](hardware/comel/fab/comel-jlcpcb-cpl.csv) (CPL). Ficam de fora o Pico 2 (vai encaixado),

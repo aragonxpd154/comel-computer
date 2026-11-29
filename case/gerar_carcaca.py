@@ -6,8 +6,10 @@ Caixa de chapa de 3 mm (MDF ou acrílico) em perfil de terminal: frente baixa,
 tela de 7" num painel inclinado 25° para trás e tampa reta. As laterais têm o
 perfil da caixa e recebem os dentes de todos os outros painéis (junta a 90°
 sempre: todos os painéis são perpendiculares às laterais). A placa COMEL e a
-TSDA 4011R1 ficam no fundo, encostadas no painel traseiro; a fonte RD-35A fica
-no piso, na frente da TSDA, e é a única coisa fora da placa.
+TSDA 4011R1 ficam no fundo, encostadas no painel traseiro. Na COMEL SMD a fonte
+RD-35A fica no piso, na frente da TSDA, com a tomada IEC no traseiro. Na COMEL PTH
+não há fonte dentro da caixa: uma fonte externa de 12 V entra pelo jack P4 da placa
+e a chave liga/desliga fica no traseiro.
 
 A furação da placa e a posição dos conectores são lidas de
 tools/eda/pcb_layouts.py — mudou a placa, rode de novo e os cortes acompanham.
@@ -56,6 +58,9 @@ TSDA_X0 = W - 5.0                            # X da borda x=0 da TSDA (placa gir
 COMEL_X0 = 3.5                               # X da borda esquerda da COMEL (borda y=0 voltada para trás)
 FONTE = dict(x0=W - 103.0, z0=36.0, L=99.0, P=82.0, A=36.0)
 IEC = dict(X=W - 45.0, Y=66.0, w=48.0, h=28.0)  # módulo IEC C14 + chave + fusível, no painel traseiro acima da TSDA
+CHAVE = dict(X=W - 45.0, Y=66.0, w=19.2, h=13.0)  # PTH: chave gangorra KCD1 (recorte 19 × 13 mm) no lugar da IEC
+if PTH:
+    FONTE, IEC = None, None                       # PTH: fonte externa de 12 V no jack P4 da placa
 USB = dict(w=15.2, h=16.2)                   # recorte do USB-A duplo empilhado (corpo 14,6 × 15,6 mm)
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'eda'))
@@ -260,8 +265,17 @@ def pecas():
             ux, _ = comel(COMEL_POS[j][0] - 3.5, 0)
             tr['furos'].append(ret(U(ux), uy, 15.0, 7.6, r=1))
             tr['gravar'] += texto(nome, U(ux), uy + 7.5, 3.4)
-    tr['furos'].append(ret(U(IEC['X']), V(IEC['Y']), IEC['w'], IEC['h'], r=1))   # IEC C14 com chave e fusível
-    tr['gravar'] += texto('100-240 V~  ·  FUSIVEL 1 A', U(IEC['X']), V(IEC['Y'] + 19), 3.4)
+    if IEC:
+        tr['furos'].append(ret(U(IEC['X']), V(IEC['Y']), IEC['w'], IEC['h'], r=1))   # IEC C14 com chave e fusível
+        tr['gravar'] += texto('100-240 V~  ·  FUSIVEL 1 A', U(IEC['X']), V(IEC['Y'] + 19), 3.4)
+    else:
+        px, _ = comel(COMEL_POS['J10'][0], 0)                            # jack P4 da placa (fonte única de 12 V)
+        py = V(Y_PLACA + 1.6 + 6.5)
+        tr['furos'].append(circ(U(px), py, 11.0))
+        tr['gravar'] += texto('12 V  2 A', U(px), py + 15.5, 4)
+        tr['gravar'] += texto('centro +', U(px), py + 10, 3.4)
+        tr['furos'].append(ret(U(CHAVE['X']), V(CHAVE['Y']), CHAVE['w'], CHAVE['h'], r=0.5))   # chave → JP2
+        tr['gravar'] += texto('LIGA', U(CHAVE['X']), V(CHAVE['Y'] + 12), 4)
     for i in range(10):                                                  # ventilação no alto
         tr['furos'].append(oblongo(U(14 + i * 9.5), V(100), 4, 26))
     tr['gravar'] += texto('COMEL', U(112), V(62), 9)
@@ -277,21 +291,23 @@ def pecas():
         ba['furos'].append(ret(xr, z, T + 0.2, 6.2))
     for h in ('H1', 'H2', 'H3', 'H4'):                                   # placa COMEL
         ba['furos'].append(circ(*comel(*COMEL_POS[h][:2]), M3))
-    fx = FONTE['x0'] + FONTE['L'] / 2
-    for s_ in (-1, 1):                                                  # fonte: 2 × M3, 87 mm (oblongos)
-        ba['furos'].append(oblongo(fx + s_ * 43.5, FONTE['z0'] + FONTE['P'] / 2, 3.6, 12))
+    if FONTE:
+        fx = FONTE['x0'] + FONTE['L'] / 2
+        for s_ in (-1, 1):                                              # fonte: 2 × M3, 87 mm (oblongos)
+            ba['furos'].append(oblongo(fx + s_ * 43.5, FONTE['z0'] + FONTE['P'] / 2, 3.6, 12))
     for i in range(12):                                                 # ventilação embaixo da tela
         ba['furos'].append(oblongo(14 + i * 9.0, 22, 4, 24))
     ba['gravar'] += texto('TSDA', tsda(62, 30)[0], tsda(62, 30)[1] - 1.5, 4)
     ba['gravar'] += texto('COMEL PTH', *comel(80, 50), 5) if PTH else texto('COMEL', *comel(45, 32), 5)
     if PTH:
         ba['gravar'] += texto('MODULO microSD', 24, 52, 3.4)              # módulo deitado no piso, slot na lateral
-    ba['gravar'] += texto('FONTE RD-35A', fx, FONTE['z0'] + FONTE['P'] / 2 - 1.5, 4)
+    if FONTE:
+        ba['gravar'] += texto('FONTE RD-35A', fx, FONTE['z0'] + FONTE['P'] / 2 - 1.5, 4)
 
     # TAMPA (vista de cima): u = X, v = Z − ZT — ventilação sobre a fonte e sobre as placas
     tp = nova('tampa')
     for i in range(9):
-        tp['furos'].append(oblongo(FONTE['x0'] + 10 + i * 9.5, 75 - ZT, 4, 40))
+        tp['furos'].append(oblongo(W - 93.0 + i * 9.5, 75 - ZT, 4, 40))
     for i in range(13):
         tp['furos'].append(oblongo(14 + i * 9.5, 158 - ZT, 4, 30))
 
@@ -313,7 +329,7 @@ def pecas():
     P['lateral-esquerda'] = le
 
     esp = lambda poly: [(D - x, y) for x, y in reversed(poly)]
-    furos_d = [oblongo(FONTE['z0'] + 8 + i * 9.5, T + 20, 4, 26) for i in range(8)]
+    furos_d = [oblongo(36.0 + 8 + i * 9.5, T + 20, 4, 26) for i in range(8)]
     furos_d += [oblongo(112 + i * 10, 96, 4, 30) for i in range(7)]
     P['lateral-direita'] = dict(nome='lateral-direita', tam=(D, H), contorno=esp(perfil), furos=[esp(f) for f in furos_d], gravar=[])
 
@@ -421,7 +437,7 @@ def main():
             f'<path d="{d}" fill="none" stroke="#ff0000" stroke-width="0.1"/>\n' + (f'<path d="{g}" fill="#0000ff" fill-rule="evenodd"/>\n' if g else '') + '</svg>\n')
 
     out = dict(placa='comel-pth' if PTH else 'comel', W=W, H=H, D=D, T=T, lip=LIP, ang=ANG, zt=ZT, tela=TELA, fonte=FONTE, zBorda=Z_BORDA, tsdaX0=TSDA_X0,
-               comelX0=COMEL_X0, iec=IEC, yPlaca=Y_PLACA, comelSize=COMEL_SIZE,
+               comelX0=COMEL_X0, iec=IEC, chave=CHAVE if PTH else None, yPlaca=Y_PLACA, comelSize=COMEL_SIZE,
                pecas=[dict(nome=n, contorno=[[round(x, 3), round(y, 3)] for x, y in p['contorno']],
                            furos=[[[round(x, 3), round(y, 3)] for x, y in f] for f in p['furos']], **POSE[n]) for n, p in P.items()])
     json.dump(out, open(os.path.join(a.saida, 'carcaca.json'), 'w'))

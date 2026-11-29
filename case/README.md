@@ -34,7 +34,9 @@ python3 case/gerar_carcaca.py --pth            # ou: make case (gera as duas)
 | Chapas | 2 de 600 × 400 mm | 2 de 600 × 400 mm |
 | Traseiro | USB-A duplo, P2 na borda da placa, joystick | 2 USB-A separados, **VGA (DB15)**, joystick, P2 **de painel** (furo de 6,5 mm, ligado ao J6 por cabo) |
 | microSD | soquete na placa, cartão pela lateral esquerda | **módulo microSD** no piso, cartão por uma fenda na lateral esquerda; ligado ao J5 por 6 jumpers |
-| Gravação na base | COMEL | COMEL PTH e MODULO microSD |
+| Fonte | Mean Well RD-35A no piso + módulo IEC (127/220 V) no traseiro | **nenhuma dentro da caixa**: fonte externa de 12 V no furo "12 V 2 A" (P4 da placa, Ø 11 mm) |
+| Liga/desliga | chave do módulo IEC | **chave gangorra KCD1** (recorte 19 × 13 mm) no traseiro, gravada "LIGA", ligada ao JP2 da placa |
+| Gravação na base | COMEL e FONTE RD-35A | COMEL PTH e MODULO microSD |
 
 Se for usar só um monitor VGA (sem a tela de 7"), basta não montar a tela; para fechar a janela, apague o recorte dela
 em `pecas/tela.svg` antes de cortar.
@@ -70,7 +72,9 @@ Antes de cortar tudo, corte um canto de teste para acertar o kerf.
 ## Ferragens
 
 - 6 espaçadores M3 × 8 mm (nylon) com parafusos: 2 na TSDA e 4 na placa COMEL (ou na COMEL PTH)
-- Só na PTH: 1 jack P2 estéreo de painel (furo de 6,5 mm) e o módulo microSD preso no piso com fita dupla-face ou 2 parafusos M2
+- Só na PTH: 1 jack P2 estéreo de painel (furo de 6,5 mm), o módulo microSD preso no piso com fita dupla-face ou 2 parafusos M2,
+  1 chave gangorra KCD1 com 2 fios até o JP2 e a fonte externa de 12 V. Na PTH não há RD-35A nem módulo IEC (e nada de
+  127/220 V dentro da caixa)
 - 4 parafusos M3 × 16 mm com porca: molduras da tela
 - Nada para o teclado: o USB-A duplo da placa sai direto pelo recorte de 15,2 × 16,2 mm do traseiro
 - 2 parafusos M3 × 6 mm: fonte, por baixo

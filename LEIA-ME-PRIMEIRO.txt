@@ -6,7 +6,8 @@ Repositório: https://github.com/aragonxpd154/comel-computer
                        ou o README.md (fica completo no GitHub).
 2. Escolher a placa:   COMEL (SMD, 132 × 64 mm, montagem na JLCPCB)
                        COMEL PTH (só furo passante, 160 × 100 mm, para soldar em casa,
-                       com VGA para monitor) - guia em docs/comel-pth.md
+                       com VGA para monitor e uma única fonte de 12 V no plug P4)
+                       - guia em docs/comel-pth.md
 3. Mandar fabricar:    hardware/comel/fab/comel-gerbers.zip   ou
                        hardware/comel-pth/fab/comel-pth-gerbers.zip
                        Lista de compras por etapa da PTH:

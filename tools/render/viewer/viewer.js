@@ -98,11 +98,13 @@ function buildCase(CASE, groups) {
     const t = groups.tsda.clone(); t.rotation.y = Math.PI;
     t.position.set(CASE.tsdaX0 - W / 2 - 41.5, yP, -(CASE.zBorda - 47 - D / 2) - 23.5); g.add(t);
   }
-  // fonte Mean Well RD-35A — a única coisa fora da placa
+  // fonte Mean Well RD-35A (só na COMEL SMD; a PTH usa fonte externa de 12 V no jack P4)
   const F = CASE.fonte;
-  const psu = new THREE.Mesh(new THREE.BoxGeometry(F.L, 35, F.P),
-    new THREE.MeshStandardMaterial({ color: 0xb6babd, metalness: 0.7, roughness: 0.4 }));
-  psu.position.copy(cwp(F.x0 + F.L / 2, CT + 17.5, F.z0 + F.P / 2)); psu.castShadow = true; g.add(psu);
+  if (F) {
+    const psu = new THREE.Mesh(new THREE.BoxGeometry(F.L, 35, F.P),
+      new THREE.MeshStandardMaterial({ color: 0xb6babd, metalness: 0.7, roughness: 0.4 }));
+    psu.position.copy(cwp(F.x0 + F.L / 2, CT + 17.5, F.z0 + F.P / 2)); psu.castShadow = true; g.add(psu);
+  }
   // tela de 7" atrás da moldura, no painel inclinado
   const A = CASE.ang * Math.PI / 180, ca = Math.cos(A), sa = Math.sin(A);
   const tv = CASE.tela.v, tt = CT + 2.9;               // centro da tela: ao longo da inclinação e para dentro
@@ -115,9 +117,16 @@ function buildCase(CASE, groups) {
   glass.position.z = 2.9; scr.add(glass);
   const drv = new THREE.Mesh(new THREE.BoxGeometry(100, 60, 8), new THREE.MeshStandardMaterial({ color: 0x18652f, roughness: 0.6 }));
   drv.position.set(8, 8, -12.5); scr.add(drv);
-  // módulo IEC no painel traseiro
-  const iec = new THREE.Mesh(new THREE.BoxGeometry(47.5, 27.5, 26), new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.5 }));
-  iec.position.copy(cwp(CASE.iec.X, CASE.iec.Y, D - CT - 13)); g.add(iec);
+  // módulo IEC no painel traseiro (SMD) ou chave gangorra (PTH)
+  if (CASE.iec) {
+    const iec = new THREE.Mesh(new THREE.BoxGeometry(47.5, 27.5, 26), new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.5 }));
+    iec.position.copy(cwp(CASE.iec.X, CASE.iec.Y, D - CT - 13)); g.add(iec);
+  } else if (CASE.chave) {
+    const ch = new THREE.Mesh(new THREE.BoxGeometry(19, 12.8, 22), new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.5 }));
+    ch.position.copy(cwp(CASE.chave.X, CASE.chave.Y, D - CT - 9)); g.add(ch);
+    const tecla = new THREE.Mesh(new THREE.BoxGeometry(15, 9.5, 4), new THREE.MeshStandardMaterial({ color: 0xb3261e, roughness: 0.5 }));
+    tecla.position.copy(cwp(CASE.chave.X, CASE.chave.Y, D + 1.5)); tecla.rotation.x = 0.18; g.add(tecla);
+  }
   return g;
 }
 

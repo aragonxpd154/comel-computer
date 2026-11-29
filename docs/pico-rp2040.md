@@ -81,9 +81,9 @@ Na **COMEL PTH**, o conector **J15** (VGA fêmea na borda traseira) liga direto 
 basta montar as etapas 1, 2 e 3 do [guia da COMEL PTH](comel-pth.md):
 
 1. Pico gravado e encaixado na placa (o pino 1, marcado na serigrafia, do lado do USB).
-2. Fonte de 5 V no borne **J10**: pino 1 = +5 V, pino 2 = COM. O 12 V não é necessário com monitor.
+2. Fonte de 12 V (2 A, plug P4 com centro positivo) no jack **J10**, com o jumper no **JP2**. A placa gera os 5 V.
 3. Cabo VGA do **J15** até o monitor.
-4. Ligue a fonte: o LED verde do 5 V (D5) acende, o LED verde do 3,3 V (D2) acende e em 1 ou 2 segundos aparece a
+4. Ligue a fonte: acendem o LED amarelo do 12 V (D6), o verde do 5 V (D5) e o verde do 3,3 V (D2), e em 1 ou 2 segundos aparece a
    tela azul do C64:
 
 ```
@@ -200,7 +200,8 @@ Tudo fica em [`firmware/CMakeLists.txt`](../firmware/CMakeLists.txt) e
 | Imagem escura ou cores fracas | tela de 7" e monitor ligados juntos | Desligue um dos dois (J1 ou J15) |
 | Cores trocadas | resistor do DAC trocado | R1/R4 = 499 Ω, R2/R5 = 1 kΩ, R3/R6 = 2 kΩ, R7 = 390 Ω, R8 = 820 Ω |
 | Teclado não responde | teclado consome mais de 100 mA ou é "gamer" com várias interfaces | Teste outro teclado; F1 (polyfuse) pode estar aberto por curto, espere esfriar |
-| Pico reinicia ou trava ao ligar | fonte fraca ou queda no 5 V | Fonte de pelo menos 2 A; confira 4,8 a 5,2 V no TP1 com tudo ligado |
+| Pico reinicia ou trava ao ligar | fonte fraca ou queda no 5 V | Fonte de 12 V com pelo menos 2 A; confira 4,9 a 5,2 V no TP1 com tudo ligado |
+| Nada acende | fonte com polaridade invertida, jumper do JP2 faltando ou chave desligada | Use fonte com centro positivo; o D8 bloqueia a inversão sem queimar nada |
 | Som falhando no RP2040 | programa muito pesado | Normal em alguns demos; no Pico 2 não acontece |
 
 Mais detalhes do firmware (teclas, LOAD/SAVE, teste no PC): [`firmware/README.md`](../firmware/README.md).

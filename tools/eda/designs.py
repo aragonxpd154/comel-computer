@@ -205,6 +205,7 @@ for i in range(1, 5):
                             {"1": "GND"}, "Furo de fixação M3 aterrado (espaçador de 8 mm)"))
 
 COMEL_PWR_FLAGS = ["+5V_IN", "+12V_IN", "VSYS", "GND"]
+COMEL_PTH_PWR_FLAGS = ["+12V", "+5V", "VSYS", "GND"]
 
 
 # =============================================================================
@@ -217,23 +218,24 @@ C_PTH = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 CP5 = "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
 CP63 = "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
 CP8 = "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+CP10 = "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
 LED5 = "LED_THT:LED_D5.0mm"
 
 PTH_SWAP = {   # ref → (valor, footprint, descrição) — None mantém o que já existe
     "C9":  ("10u/16V", CP5, "Eletrolítico radial — acoplamento AC da saída de áudio"),
     "C10": ("100u/16V", CP63, "Eletrolítico radial — reservatório do 5 V do Pico"),
-    "C13": ("220u/16V", CP8, "Eletrolítico radial — reservatório do 5 V"),
-    "C15": ("100u/25V", CP63, "Eletrolítico radial — reservatório do 12 V"),
+    "C13": ("470u/16V", CP10, "Eletrolítico radial 105 °C baixa ESR — saída do conversor de 5 V"),
+    "C15": ("470u/25V", CP10, "Eletrolítico radial 105 °C baixa ESR — entrada do conversor (12 V)"),
     "C17": ("47u/16V", CP5, "Eletrolítico radial — reservatório do VBUS das USB"),
     "D1":  ("1N5819", "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal", "Schottky 1 A 40 V — 5 V → VSYS (isola o USB do Pico)"),
     "D2":  ("Verde", LED5, "LED verde 5 mm — 3,3 V"),
-    "D3":  ("P6KE6.8CA", "Diode_THT:D_DO-15_P10.16mm_Horizontal", "TVS bidirecional 600 W — trilho de 5 V"),
+    "D3":  ("P6KE6.8CA", "Diode_THT:D_DO-15_P10.16mm_Horizontal", "TVS bidirecional 600 W — trilho de 5 V (grampeia se o conversor falhar)"),
     "D4":  ("P6KE15CA", "Diode_THT:D_DO-15_P10.16mm_Horizontal", "TVS bidirecional 600 W — trilho de 12 V"),
     "D5":  ("Verde", LED5, "LED verde 5 mm — trilho de 5 V"),
     "D6":  ("Amarelo", LED5, "LED amarelo 5 mm — trilho de 12 V"),
     "F1":  ("RXEF110", "Fuse:Fuse_Bourns_MF-RHT100", "Polyfuse radial 1,1 A — VBUS das USB (MF-R110 / RXEF110)"),
-    "F2":  ("RXEF200", "Fuse:Fuse_Bourns_MF-RHT200", "Polyfuse radial 2 A — trilho de 5 V (MF-R200 / RXEF200)"),
-    "F3":  ("RXEF110", "Fuse:Fuse_Bourns_MF-RHT100", "Polyfuse radial 1,1 A — trilho de 12 V (MF-R110 / RXEF110)"),
+    "F2":  ("RXEF200", "Fuse:Fuse_Bourns_MF-RHT200", "Polyfuse radial 2 A — entrada de 12 V (MF-R200 / RXEF200)"),
+    "F3":  ("RXEF110", "Fuse:Fuse_Bourns_MF-RHT100", "Polyfuse radial 1,1 A — saída de 12 V da tela (MF-R110 / RXEF110)"),
     "U2":  ("MAX3232", "Package_DIP:DIP-16_W7.62mm_Socket", "MAX3232 DIP-16 em soquete — só monte se o CN3 da TSDA for RS-232"),
 }
 
@@ -269,6 +271,18 @@ def _pth_parts():
             q.lib, q.value = "Connector_Generic:Conn_01x03", "RX TTL|232"
             q.fp = "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
             q.desc = "Barra 1×3 com jumper: 1-2 TTL (padrão) · 2-3 MAX3232"
+        # Fonte única de 12 V (P4): J10 → JP2 chave → F2 → D8 (polaridade) → +12V → LM2596T-5.0 → +5V
+        if q.ref == "J10":
+            q.lib, q.value = "Connector:Barrel_Jack_Switch", "12V P4"
+            q.fp = "Connector_BarrelJack:BarrelJack_Horizontal"
+            q.pins = {"1": "+12V_IN", "2": "GND", "3": "GND"}
+            q.desc, q.mpn = "Jack P4 fêmea 90° de placa (5,5 × 2,1 mm, tipo DC-005) — fonte única de 12 V, centro positivo", ""
+        if q.ref == "F2":
+            q.pins = {"1": "+12V_SW", "2": "+12V_F"}
+        if q.ref == "F3":
+            q.pins = {"1": "+12V", "2": "+12V_TELA"}
+        if q.ref == "J12":
+            q.pins = {"1": "+12V_TELA", "2": "GND"}
         if q.ref.startswith("TP"):
             q.fp, q.desc = "TestPoint:TestPoint_THTPad_1.5x1.5mm_Drill0.7mm", "Ponto de teste com furo"
         out.append(q)
@@ -280,6 +294,24 @@ def _pth_parts():
                      "8": "GND", "9": None, "10": "GND", "11": None, "12": None, "13": "VGA_HS", "14": "VGA_VS",
                      "15": None, "0": "GND"},
                     "Conector VGA fêmea 90° de placa (DB15 HD) — monitor comum. Use ele OU a tela de 7\" (J1), não os dois"))
+    i = next(i for i, p in enumerate(out) if p.ref == "J10") + 1
+    out[i:i] = [
+        Part("JP2", "Connector_Generic:Conn_01x02", "CHAVE", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+             {"1": "+12V_IN", "2": "+12V_SW"},
+             "Barra 1×2: jumper (sempre ligado) ou fios da chave liga/desliga do painel"),
+        Part("D8", "Device:D_Schottky", "1N5822", "Diode_THT:D_DO-201AD_P15.24mm_Horizontal",
+             {"1": "+12V", "2": "+12V_F"},
+             "Schottky 3 A 40 V em série — protege contra fonte com a polaridade invertida", mpn="1N5822"),
+        Part("U4", "Regulator_Switching:LM2596T-5", "LM2596T-5.0",
+             "Package_TO_SOT_THT:TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical",
+             {"1": "+12V", "2": "BUCK_SW", "3": "GND", "4": "+5V", "5": "GND"},
+             "Conversor buck 5 V 3 A (TO-220-5) — gera o 5 V a partir dos 12 V; dissipador pequeno recomendado",
+             mpn="LM2596T-5.0"),
+        Part("D7", "Device:D_Schottky", "1N5822", "Diode_THT:D_DO-201AD_P15.24mm_Horizontal",
+             {"1": "BUCK_SW", "2": "GND"}, "Schottky 3 A 40 V — diodo de roda livre do conversor", mpn="1N5822"),
+        Part("L1", "Device:L", "33u/3A", "Inductor_THT:L_Radial_D12.0mm_P5.00mm_Fastron_11P",
+             {"1": "BUCK_SW", "2": "+5V"}, "Indutor de potência 33 µH 3 A radial (Ø ≤ 12 mm, passo 5 mm)"),
+    ]
     out.insert(next(i for i, p in enumerate(out) if p.ref == "R11"),
                Part("J8", "Connector:USB_A", "USB 2", "Connector_USB:USB_A_Molex_67643_Horizontal",
                     {"1": "VBUS", "2": "USB2_DM", "3": "USB2_DP", "4": "GND", "5": "GND"},
