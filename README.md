@@ -21,6 +21,7 @@
 
 <p align="center">
   <a href="https://aragonxpd154.github.io/comel-computer/"><img alt="Abrir o visualizador 3D" src="https://img.shields.io/badge/%F0%9F%A7%8A%20abrir%20o%20visualizador%203D-0e1411?style=for-the-badge"></a>
+  <a href="https://heyzine.com/flip-book/0d52b7bbd3.html"><img alt="Ler o livro do projeto" src="https://img.shields.io/badge/%F0%9F%93%96%20ler%20o%20livro-314cb0?style=for-the-badge"></a>
 </p>
 
 ---
