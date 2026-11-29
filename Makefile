@@ -3,7 +3,7 @@
 PY ?= python3
 BUILD = $(PY) tools/build_all.py
 
-.PHONY: help setup check sch pcb fab render case viewer firmware fwtest all clean
+.PHONY: help setup check sch pcb fab render case viewer firmware fwtest all clean impressao3d
 
 help:            ## mostra esta ajuda
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[1m%-8s\033[0m %s\n", $$1, $$2}'
@@ -31,6 +31,9 @@ case:            ## carcaça cortada a laser (SVG/DXF) — use KERF=0.15 para co
 
 viewer:          ## abre o visualizador 3D no navegador
 	xdg-open docs/3d/viewer.html 2>/dev/null || open docs/3d/viewer.html
+
+impressao3d:     ## gera as peças para impressora 3D (caixa compacta da COMEL PTH e joystick arcade)
+	python3 case/impressao-3d/gerar_impressao3d.py
 
 firmware:        ## compila o firmware do C64 para o Pico 2 (comel.uf2) e para o Pico RP2040 (comel-rp2040.uf2)
 	cd firmware && bash scripts/deps.sh && cmake -B build -G Ninja && cmake --build build && cp build/comel.uf2 bin/comel.uf2

@@ -14,6 +14,7 @@ Repositório: https://github.com/aragonxpd154/comel-computer
                        hardware/comel-pth/fab/comel-pth-lista-de-compras.csv
 4. Cortar a carcaça:   case/saida/ (COMEL) ou case/saida-pth/ (COMEL PTH), chapa-1 e chapa-2 em .dxf ou .svg
                        Antes: python3 case/gerar_carcaca.py [--pth] --kerf 0.15 (troque pelo kerf do seu laser)
+   Sem laser? Caixa compacta e joystick para impressora 3D em case/impressao-3d/stl
 5. Gravar o firmware:  segure BOOTSEL no Pico, ligue no USB e copie:
                          Pico 2 (RP2350): firmware/bin/comel.uf2
                          Pico   (RP2040): firmware/bin/comel-rp2040.uf2   (docs/pico-rp2040.md)

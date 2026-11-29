@@ -32,6 +32,7 @@
 - [Placa COMEL](#placa-comel---o-commodore-e-a-energia-numa-placa-só)
 - [COMEL PTH - versão para soldar em casa](#comel-pth---versão-para-soldar-em-casa)
 - [Pico 2 ou Pico (RP2040)](#pico-2-ou-pico-rp2040)
+- [Caixa e joystick para impressora 3D](#caixa-e-joystick-para-impressora-3d)
 - [Carcaça cortada a laser](#carcaça-cortada-a-laser)
 - [TSDA 4011R1 - a placa de rede](#tsda-4011r1---a-placa-de-rede)
 - [Lista de materiais](#lista-de-materiais)
@@ -207,6 +208,27 @@ Guia completo (gravar, compilar, diferenças, problemas comuns): **[`docs/pico-r
 
 ---
 
+## Caixa e joystick para impressora 3D
+
+<table>
+<tr>
+<td width="50%"><img src="case/impressao-3d/imagens/caixa-traseira.png"></td>
+<td width="50%"><img src="case/impressao-3d/imagens/joystick.png"></td>
+</tr>
+<tr><td align="center"><sub>Caixa compacta da COMEL PTH</sub></td><td align="center"><sub>Joystick arcade para o DB9</sub></td></tr>
+</table>
+
+Para quem não tem acesso a corte a laser, [`case/impressao-3d`](case/impressao-3d) traz duas montagens que imprimem
+sem suporte numa mesa de 220 × 220 mm:
+
+- **Caixa compacta da COMEL PTH** (166,8 × 132,3 × 37 mm): só a placa, com a fonte de 12 V do lado de fora. Atrás
+  ficam USB 1 e 2, joystick, VGA e 12 V; na frente, áudio, LED e chave LIGA; na lateral, o USB do Pico e a fenda do
+  microSD; na tampa, o reset.
+- **Joystick arcade** (200 × 125 × 59 mm): alavanca padrão Sanwa JLF e 2 botões de 30 mm, ligado no DB9 (J7), com
+  a tabela de ligação e o teste.
+
+STLs prontos em [`case/impressao-3d/stl`](case/impressao-3d/stl); o script gera tudo de novo com `make impressao3d`.
+
 ## Carcaça cortada a laser
 
 | Chapa 1 - base, traseiro, tampa, painel da tela, frente | Chapa 2 - laterais, molduras da tela |
@@ -344,6 +366,7 @@ comel-computer/
 │   ├── comel/                    placa SMD: projeto KiCad + fab/ (Gerbers, BOM, JLCPCB, STEP, PDFs)
 │   └── comel-pth/                placa PTH: projeto KiCad + fab/ (Gerbers, BOM, lista de compras, STEP, PDFs)
 ├── case/                         gerador da carcaça + saida/ (COMEL) e saida-pth/ (COMEL PTH)
+│   └── impressao-3d/             caixa compacta e joystick para impressora 3D (STL + gerador)
 ├── docs/
 │   ├── 3d/                       viewer.html, GLB/STL das placas, TSDA reconstruída
 │   ├── images/                   renders, esquemáticos, chapas, fotos originais

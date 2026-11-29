@@ -19,6 +19,9 @@ Caixa compacta em perfil de terminal para a placa COMEL (C64 em Pico 2 + 2 USB +
 
 Cores e camadas: **vermelho / CORTE** = cortar; **azul / GRAVAR** = gravar (preenchido). O texto cinza com o nome da peça no SVG é só referência: apague ou desligue antes de mandar para a máquina. No DXF a camada `CHAPA` mostra o contorno da mesa.
 
+> **Sem acesso a corte a laser?** Em [`impressao-3d/`](impressao-3d) há uma caixa compacta da COMEL PTH para
+> impressora 3D (só a placa, fonte de 12 V externa) e um joystick arcade para o DB9, tudo em mesa de 220 × 220 mm.
+
 ## Versão para a COMEL PTH
 
 A placa COMEL PTH (160 × 100 mm, só furo passante, ver [`docs/comel-pth.md`](../docs/comel-pth.md)) tem a sua caixa,
