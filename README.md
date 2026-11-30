@@ -364,35 +364,6 @@ make render   # texturas, 3D, imagens, carcaça e visualizador
 
 ---
 
-## Estrutura do repositório
-
-```text
-comel-computer/
-├── hardware/
-│   ├── lib/                      símbolo, footprint e modelos 3D gerados (Pico, USB-A, polyfuse)
-│   ├── comel/                    placa SMD: projeto KiCad + fab/ (Gerbers, BOM, JLCPCB, STEP, PDFs)
-│   ├── comel-pth/                placa PTH: projeto KiCad + fab/ (Gerbers, BOM, lista de compras, STEP, PDFs)
-│   └── comel-joy/                placa do joystick: projeto KiCad + fab/ (Gerbers, BOM, STEP, PDFs)
-├── case/                         gerador da carcaça + saida/ (COMEL) e saida-pth/ (COMEL PTH)
-│   └── impressao-3d/             caixa compacta e joystick para impressora 3D (STL + gerador)
-├── docs/
-│   ├── 3d/                       viewer.html, GLB/STL das placas, TSDA reconstruída
-│   ├── images/                   renders, esquemáticos, chapas, fotos originais
-│   ├── comel-pth.md              guia da COMEL PTH: compras e montagem por etapa
-│   ├── comel-joy.md              guia da placa do joystick: ligação, cabo, montagem e teste
-│   ├── pico-rp2040.md            usar o Pico RP2040 no lugar do Pico 2
-│   └── tsda-4011r1.md            engenharia reversa da TSDA
-├── firmware/                     firmware do C64 (C/C++, pico-sdk) + bin/comel.uf2 e bin/comel-rp2040.uf2 + teste no PC
-├── tools/
-│   ├── eda/                      designs.py → esquemático, PCB, fab, verificação
-│   ├── render/                   texturas, STEP → GLB/STL, visualizador
-│   └── build_all.py              pipeline completo
-├── index.html                    redireciona o GitHub Pages para o visualizador
-├── Makefile · requirements.txt · scripts/setup-ubuntu.sh
-└── publicar-no-github.sh
-```
-
----
 
 ## Limitações e pontos a confirmar
 
