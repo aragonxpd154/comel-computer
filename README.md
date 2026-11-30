@@ -55,7 +55,8 @@ TSDA pela serial. Um Telnet no IP da TSDA conversa com o programa BASIC, como um
 |---|---|---|
 | 🟦 | **Placa COMEL** - Pico 2, VGA RGB332, 2 × USB host (teclado), microSD, áudio (SID), joystick, serial até a TSDA **e** a entrada da Mean Well RD-35A (5 V / 12 V) com TVS, polyfuse e LED por trilho. 132 × 64 mm, **DRC 0** | [`hardware/comel`](hardware/comel) |
 | 🟩 | **Placa COMEL PTH** - o mesmo circuito só com furo passante e peças fáceis de achar no Brasil, **saída VGA para monitor**, montagem em 10 etapas testáveis com lista de compras. 160 × 100 mm, **DRC 0** | [`docs/comel-pth.md`](docs/comel-pth.md) · [`hardware/comel-pth`](hardware/comel-pth) |
-| 🏭 | Gerbers X2, furação, BOM, pick-and-place, STEP, PDFs de esquemático e montagem | [`hardware/comel/fab`](hardware/comel/fab) · [`hardware/comel-pth/fab`](hardware/comel-pth/fab) |
+| 🕹️ | **Placa COMEL JOY** - liga a alavanca arcade e os 2 botões do joystick impresso num DB9 fêmea; até a COMEL vai um cabo extensor DB9 pronto. 72 × 32 mm, só furo passante, **DRC 0** | [`docs/comel-joy.md`](docs/comel-joy.md) · [`hardware/comel-joy`](hardware/comel-joy) |
+| 🏭 | Gerbers X2, furação, BOM, pick-and-place, STEP, PDFs de esquemático e montagem | [`hardware/comel/fab`](hardware/comel/fab) · [`hardware/comel-pth/fab`](hardware/comel-pth/fab) · [`hardware/comel-joy/fab`](hardware/comel-joy/fab) |
 | 📦 | Carcaça compacta (230 × 128 × 190 mm) com a tela de 7" inclinada 25°, chapa de 3 mm: 2 chapas de 600 × 400 mm em **SVG e DXF**, gerada a partir do layout da placa | [`case`](case) |
 | 🔍 | Engenharia reversa da TSDA 4011R1, com modelo 3D reconstruído das fotos | [`docs/tsda-4011r1.md`](docs/tsda-4011r1.md) |
 | 🧊 | Modelos 3D (STEP/GLB/STL) e visualizador three.js com a montagem completa | [`docs/3d`](docs/3d) |
@@ -225,10 +226,14 @@ sem suporte numa mesa de 220 × 220 mm:
 - **Caixa compacta da COMEL PTH** (166,8 × 132,3 × 37 mm): só a placa, com a fonte de 12 V do lado de fora. Atrás
   ficam USB 1 e 2, joystick, VGA e 12 V; na frente, áudio, LED e chave LIGA; na lateral, o USB do Pico e a fenda do
   microSD; na tampa, o reset.
-- **Joystick arcade** (200 × 125 × 59 mm): alavanca padrão Sanwa JLF e 2 botões de 30 mm, ligado no DB9 (J7), com
-  a tabela de ligação e o teste.
+- **Joystick arcade** (200 × 125 × 59 mm): alavanca padrão Sanwa JLF e 2 botões de 30 mm, com a placa
+  [**COMEL JOY**](docs/comel-joy.md) presa no piso e o DB9 saindo pela traseira. Um cabo extensor DB9 macho-fêmea
+  reto liga no J7 da COMEL, sem solda no cabo.
 
 STLs prontos em [`case/impressao-3d/stl`](case/impressao-3d/stl); o script gera tudo de novo com `make impressao3d`.
+As duas montagens também estão no [visualizador 3D](https://aragonxpd154.github.io/comel-computer/docs/3d/viewer.html#print-open)
+(botões **Caixa 3D**, **Caixa 3D · traseira**, **Joystick**, **Joystick · placa** e **COMEL JOY**), com as placas
+montadas dentro.
 
 ## Carcaça cortada a laser
 
@@ -275,6 +280,7 @@ e um relé Axicom P2 de contato seco. Análise completa, pinagem do DB9 e o que 
 |---|:---:|:---:|---|
 | COMEL | 85 | 46 | [BOM](hardware/comel/fab/comel-bom.csv) · [por referência](hardware/comel/fab/comel-parts.csv) · [pick-and-place](hardware/comel/fab/comel-pos.csv) |
 | COMEL PTH | 85 | 52 | [BOM](hardware/comel-pth/fab/comel-pth-bom.csv) · [por referência](hardware/comel-pth/fab/comel-pth-parts.csv) · [**lista de compras por etapa**](hardware/comel-pth/fab/comel-pth-lista-de-compras.csv) |
+| COMEL JOY | 7 | 5 | [BOM](hardware/comel-joy/fab/comel-joy-bom.csv) · [por referência](hardware/comel-joy/fab/comel-joy-parts.csv) · [compras e montagem](docs/comel-joy.md#compras) |
 
 Para a montagem SMT da JLCPCB há os dois arquivos já no formato dela: [`comel-jlcpcb-bom.csv`](hardware/comel/fab/comel-jlcpcb-bom.csv)
 (BOM) e [`comel-jlcpcb-cpl.csv`](hardware/comel/fab/comel-jlcpcb-cpl.csv) (CPL). Ficam de fora o Pico 2 (vai encaixado),
@@ -365,13 +371,15 @@ comel-computer/
 ├── hardware/
 │   ├── lib/                      símbolo, footprint e modelos 3D gerados (Pico, USB-A, polyfuse)
 │   ├── comel/                    placa SMD: projeto KiCad + fab/ (Gerbers, BOM, JLCPCB, STEP, PDFs)
-│   └── comel-pth/                placa PTH: projeto KiCad + fab/ (Gerbers, BOM, lista de compras, STEP, PDFs)
+│   ├── comel-pth/                placa PTH: projeto KiCad + fab/ (Gerbers, BOM, lista de compras, STEP, PDFs)
+│   └── comel-joy/                placa do joystick: projeto KiCad + fab/ (Gerbers, BOM, STEP, PDFs)
 ├── case/                         gerador da carcaça + saida/ (COMEL) e saida-pth/ (COMEL PTH)
 │   └── impressao-3d/             caixa compacta e joystick para impressora 3D (STL + gerador)
 ├── docs/
 │   ├── 3d/                       viewer.html, GLB/STL das placas, TSDA reconstruída
 │   ├── images/                   renders, esquemáticos, chapas, fotos originais
 │   ├── comel-pth.md              guia da COMEL PTH: compras e montagem por etapa
+│   ├── comel-joy.md              guia da placa do joystick: ligação, cabo, montagem e teste
 │   ├── pico-rp2040.md            usar o Pico RP2040 no lugar do Pico 2
 │   └── tsda-4011r1.md            engenharia reversa da TSDA
 ├── firmware/                     firmware do C64 (C/C++, pico-sdk) + bin/comel.uf2 e bin/comel-rp2040.uf2 + teste no PC

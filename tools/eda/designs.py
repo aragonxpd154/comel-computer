@@ -321,7 +321,30 @@ def _pth_parts():
 
 COMEL_PTH_PARTS = _pth_parts()
 
-BOARDS = {"comel": COMEL_PARTS, "comel-pth": COMEL_PTH_PARTS}
+# =============================================================================
+# COMEL JOY — placa de ligação do joystick arcade (só furo passante, sem alimentação)
+# Recebe os 5 fios da alavanca (GND + 4 direções) e os 2 botões de tiro e entrega tudo num
+# DB9 fêmea 90° na borda. Um cabo extensor DB9 macho-fêmea reto (pino a pino) leva até o J7 da COMEL.
+# O J7 da COMEL não tem +5 V no pino 7, então a placa é passiva: cada chave só fecha a linha para o GND.
+TB = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-{n}-5.08_1x{n:02d}_P5.08mm_Horizontal"
+JOY_PARTS = [
+    Part("J1", "Connector:DE9_Receptacle_MountingHoles", "PARA A COMEL",
+         "Connector_Dsub:DSUB-9_Female_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm",
+         {"0": "GND", "1": "UP", "2": "DOWN", "3": "LEFT", "4": "RIGHT", "5": None,
+          "6": "FIRE", "7": None, "8": "GND", "9": None},
+         "DB9 fêmea 90° com parafusos — sai pela traseira do joystick (1 cima, 2 baixo, 3 esq., 4 dir., 6 tiro, 8 GND)"),
+    Part("J2", "Connector:Screw_Terminal_01x05", "ALAVANCA", TB.format(n=5),
+         {"1": "GND", "2": "UP", "3": "DOWN", "4": "LEFT", "5": "RIGHT"},
+         "Borne 5 vias 5,08 mm — fios do chicote JLF-H da alavanca (GND, cima, baixo, esquerda, direita)"),
+    Part("J3", "Connector:Screw_Terminal_01x02", "TIRO A", TB.format(n=2), {"1": "FIRE", "2": "GND"},
+         "Borne 2 vias 5,08 mm — botão de tiro A (terminais NO e COM da microchave)"),
+    Part("J4", "Connector:Screw_Terminal_01x02", "TIRO B", TB.format(n=2), {"1": "FIRE", "2": "GND"},
+         "Borne 2 vias 5,08 mm — botão de tiro B, em paralelo com o A"),
+] + [Part(f"H{i}", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", {},
+          "Furo de fixação M3 — parafuso autoatarraxante 2,9 × 9,5 mm no ressalto da base do joystick")
+     for i in range(1, 4)]
+
+BOARDS = {"comel": COMEL_PARTS, "comel-pth": COMEL_PTH_PARTS, "comel-joy": JOY_PARTS}
 
 
 def nets_of(parts):

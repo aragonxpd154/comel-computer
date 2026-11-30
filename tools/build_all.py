@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 EDA = ROOT / "tools" / "eda"
 RENDER = ROOT / "tools" / "render"
 IMG = ROOT / "docs" / "images"
-BOARDS = {"comel": ("comel", 132, 64, 2.5, 26), "comel-pth": ("comel-pth", 160, 100, 3.0, 22)}
+BOARDS = {"comel": ("comel", 132, 64, 2.5, 26), "comel-pth": ("comel-pth", 160, 100, 3.0, 22),
+          "comel-joy": ("comel-joy", 72, 32, 3.0, 30)}
 ENV = dict(os.environ,
            KICAD6_3DMODEL_DIR=os.environ.get("KICAD6_3DMODEL_DIR", "/usr/share/kicad/3dmodels"),
            KICAD7_3DMODEL_DIR=os.environ.get("KICAD7_3DMODEL_DIR", "/usr/share/kicad/3dmodels"),
@@ -51,7 +52,8 @@ def stage_sch():
     import sch_layouts  # noqa: E402
     build = ROOT / "build"
     build.mkdir(exist_ok=True)
-    for key, fn in (("comel", sch_layouts.build_comel), ("comel-pth", sch_layouts.build_comel_pth)):
+    for key, fn in (("comel", sch_layouts.build_comel), ("comel-pth", sch_layouts.build_comel_pth),
+                    ("comel-joy", sch_layouts.build_comel_joy)):
         name = BOARDS[key][0]
         sch = ROOT / "hardware" / name / f"{name}.kicad_sch"
         fn(sch)
@@ -112,6 +114,9 @@ def stage_viewer():
     v = RENDER / "viewer"
     if not (v / "node_modules").exists():
         run("npm", "install", "--silent", cwd=v)
+    imp = ROOT / "case/impressao-3d"                     # peças para impressora 3D (caixa compacta e joystick)
+    run(sys.executable, imp / "gerar_impressao3d.py")
+    run(sys.executable, imp / "render/exportar_visualizador.py")
     run("node", "build.mjs", "../../..", "./node_modules", cwd=v)
     run("node", "shoot.mjs", "../../..", cwd=v)
     run(sys.executable, RENDER / "trim.py", *sorted(IMG.glob("*-3d*.png")))

@@ -1,7 +1,7 @@
 """Disposição dos blocos funcionais nas folhas A3 das duas placas."""
 from pathlib import Path
 
-from designs import COMEL_PARTS, COMEL_PTH_PARTS, COMEL_PTH_PWR_FLAGS
+from designs import COMEL_PARTS, COMEL_PTH_PARTS, COMEL_PTH_PWR_FLAGS, JOY_PARTS
 from gen_schematic import Sheet, g
 
 COMPANY = "Marcos Santos · github.com/aragonxpd154"
@@ -179,3 +179,35 @@ def build_comel(out: Path, name="comel", parts=COMEL_PARTS,
     s.write(out, company=COMPANY)
 
 
+
+
+def build_comel_joy(out: Path):
+    """Placa do joystick: alavanca + 2 botões → DB9 fêmea (cabo reto até o J7 da COMEL)."""
+    s = Sheet("comel-joy", "COMEL JOY — placa de ligação do joystick arcade (só furo passante)", [
+        "Passiva: cada chave fecha a sua linha para o GND; os pull-ups e os resistores de 1k estão na COMEL",
+        "Cabo: extensor DB9 macho-fêmea reto, pino a pino (não use cabo null-modem)",
+        "Licença GPL-3.0 · github.com/aragonxpd154/comel-computer",
+    ], paper="A4")
+    s.long_conn = True
+    P = {p.ref: p for p in JOY_PARTS}
+    x, y = s.block("ALAVANCA · J2 (chicote JLF-H)", 15, 20, 85, 70, [
+        "Cada microchave liga a direção ao GND (fio comum)",
+    ])
+    jx, jy = g(x + 30), g(y + 35)
+    s.place(P["J2"], jx, jy, 0, ref_xy=(jx, g(jy - 10.16)), val_xy=(jx, g(jy + 10.16)))
+    x, y = s.block("BOTÕES DE TIRO · J3 e J4 em paralelo", 15, 95, 85, 75, [
+        "Microchave de cada botão: NO → TIRO, COM → GND",
+    ])
+    for i, j in enumerate(["J3", "J4"]):
+        jx, jy = g(x + 30), g(y + 22 + i * 25)
+        s.place(P[j], jx, jy, 0, ref_xy=(jx, g(jy - 6.35)), val_xy=(jx, g(jy + 6.35)))
+    x, y = s.block("SAÍDA · J1 DB9 fêmea (padrão Atari / C64)", 105, 20, 85, 150, [
+        "1 cima · 2 baixo · 3 esquerda · 4 direita · 6 tiro · 8 GND · 5, 7 e 9 livres",
+        "Carcaça do conector no GND",
+    ])
+    jx, jy = g(x + 30), g(y + 50)
+    s.place(P["J1"], jx, jy, 0, ref_xy=(jx, g(jy - 17.78)), val_xy=(jx, g(jy + 17.78)))
+    for i in range(1, 4):
+        hx, hy = g(x + 15 + (i - 1) * 20), g(y + 120)
+        s.place(P[f"H{i}"], hx, hy, 0, ref_xy=(hx, g(hy - 5.08)), val_xy=(hx, g(hy + 5.08)))
+    s.write(out, company=COMPANY)

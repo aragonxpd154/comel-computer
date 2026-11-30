@@ -102,3 +102,15 @@ COMEL_PTH_POS = {
     "F3": (146.0, 80.0, 0),
     "J11": (128.0, 96.6, 180), "J13": (137.0, 96.6, 180), "J12": (146.0, 96.6, 180),
 }
+
+
+# =============================================================================
+# COMEL JOY: borda traseira (y = 0) encosta na parede de trás do joystick, com a boca do DB9 para fora.
+# Os bornes ficam na borda da frente (y = 32), com a entrada dos fios virada para a alavanca e os botões.
+# 32 mm de fundo: dentro do joystick a placa fica inteira atrás dos botões (sem nada por cima).
+JOY_SIZE = (72.0, 32.0)
+JOY_POS = {
+    "J1": (14.0, 9.9, 180),
+    "J2": (8.0, 26.0, 0), "J3": (40.0, 26.0, 0), "J4": (54.0, 26.0, 0),
+    "H1": (42.0, 4.0, 0), "H2": (68.0, 4.0, 0), "H3": (68.0, 27.5, 0),
+}

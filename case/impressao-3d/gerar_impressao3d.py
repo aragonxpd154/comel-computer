@@ -13,7 +13,8 @@ uma medida, edite as constantes e rode de novo:
     pip install manifold3d trimesh matplotlib
     python3 case/impressao-3d/gerar_impressao3d.py      # → case/impressao-3d/stl/*.stl
 
-Sistema de coordenadas: X para a direita, Y de trás (0) para a frente, Z para cima.
+Sistema de coordenadas (destro): Y de trás (0) para a frente, Z para cima e X para a ESQUERDA de quem olha a
+caixa de frente. Para a placa ficar na posição física certa, x do KiCad vira X = X0 + 160 − x.
 """
 import sys
 from pathlib import Path
@@ -118,7 +119,8 @@ Z_TOPO_PLACA = Z_PLACA + PCB
 H = Z_TOPO_PLACA + ALTURA_LIVRE                             # altura das paredes da base
 Y_FRENTE_INT = D - PAREDE
 
-B = lambda bx, by: (X0 + bx, Y0 + by)                       # placa (KiCad) → caixa
+XP = lambda bx: X0 + 160.0 - bx                             # x da placa (KiCad) → X da caixa
+B = lambda bx, by: (XP(bx), Y0 + by)                        # placa (KiCad) → caixa
 
 # conectores na borda de trás (medidos na placa roteada)
 CON_TRAS = [  # (nome, x na placa, z acima da placa, forma)
@@ -132,10 +134,12 @@ FUROS_PLACA = [(4, 4), (156, 4), (156, 96), (4, 96)]
 SW1 = (37.25, 23.75)               # centro do botão de reset
 PICO_USB = (40.0, 10.8)            # y na placa, altura do conector micro-USB do Pico acima da placa
 SD = dict(c=42.0, l=24.4, folga=0.5)  # módulo microSD SPI (42 × 24 mm)
-FRENTE = [("AUDIO", 78.0, "cir", 6.5), ("LIGADO", 100.0, "cir", 5.2), ("LIGA", 125.0, "ret", (19.2, 13.0))]
+# frente (X medido na caixa; de frente, X cresce para a esquerda): chave, LED e áudio à direita de quem olha,
+# longe do módulo microSD, que fica no canto da frente à esquerda (lado do USB do Pico)
+FRENTE = [("AUDIO", 95.0, "cir", 6.5), ("LIGADO", 62.0, "cir", 5.2), ("LIGA", 32.0, "ret", (19.2, 13.0))]
 Z_FRENTE = 20.0
-PARAFUSOS_TAMPA = [(X0 + 52.0, PAREDE + 3.6, "pend"), (X0 + 128.6, PAREDE + 3.6, "pend"),
-                   (58.0, Y_FRENTE_INT - 4.0, "piso"), (150.0, Y_FRENTE_INT - 4.0, "piso")]
+PARAFUSOS_TAMPA = [(XP(52.0), PAREDE + 3.6, "pend"), (XP(128.6), PAREDE + 3.6, "pend"),
+                   (12.0, Y_FRENTE_INT - 4.0, "piso"), (112.0, Y_FRENTE_INT - 4.0, "piso")]
 
 
 def comel_base():
@@ -161,7 +165,7 @@ def comel_base():
 
     # parede de trás: conectores + nomes gravados por fora (quem olha de trás tem +X à direita)
     for nome, bx, dz, forma in CON_TRAS:
-        x = X0 + bx
+        x = XP(bx)
         z = Z_TOPO_PLACA + dz
         if forma[0] == "cir":
             b -= furo_redondo_parede("y", x, z, forma[1], -1, PAREDE + 1)
@@ -173,23 +177,24 @@ def comel_base():
         zt = z + (forma[2] if forma[0] != "cir" else forma[1]) / 2 + 4.0
         b -= gravar(nome, 3.4, (x, 0, zt), (1, 0, 0), (0, 0, 1), (0, 1, 0))
 
-    # parede esquerda: USB do Pico e fenda do microSD (lidos de fora: u = −Y)
+    # lateral esquerda (X = W): USB do Pico e fenda do microSD (quem olha de fora tem +Y à direita)
     yp = Y0 + PICO_USB[0]
     zp = Z_TOPO_PLACA + PICO_USB[1]
-    b -= furo_parede("x", yp, zp, 12.0, 9.0, 1.5, -1, PAREDE + 1)
-    b -= gravar("USB PICO", 3.0, (0, yp, zp + 8.5), (0, -1, 0), (0, 0, 1), (1, 0, 0))
+    b -= furo_parede("x", yp, zp, 12.0, 9.0, 1.5, W - PAREDE - 1, W + 1)
+    b -= gravar("USB PICO", 3.0, (W, yp, zp + 8.5), (0, 1, 0), (0, 0, 1), (-1, 0, 0))
     ysd = Y0 + 100 + FOLGA_FRENTE + COMPART / 2
     zsd = PISO + 1.0 + 1.6 + 1.2                                                     # apoio + placa + meio do cartão
-    b -= furo_parede("x", ysd, zsd, 15.0, 4.5, 0.8, -1, PAREDE + 1)
-    b -= furo_parede("x", ysd, zsd, 22.0, 10.0, 3.0, -1, 0.9)                       # rebaixo para a unha
-    b -= gravar("microSD", 3.0, (0, ysd, zsd + 9.0), (0, -1, 0), (0, 0, 1), (1, 0, 0))
+    b -= furo_parede("x", ysd, zsd, 15.0, 4.5, 0.8, W - PAREDE - 1, W + 1)
+    b -= furo_parede("x", ysd, zsd, 22.0, 10.0, 3.0, W - 0.9, W + 1)                # rebaixo para a unha
+    b -= gravar("microSD", 3.0, (W, ysd, zsd + 9.0), (0, 1, 0), (0, 0, 1), (-1, 0, 0))
     # berço do módulo microSD no piso
-    xa, xb = PAREDE + SD["folga"], PAREDE + SD["folga"] + SD["c"]
+    xc = W - PAREDE - SD["folga"]                     # ponta do soquete do cartão (encostada na parede)
+    xh = xc - SD["c"]                                 # ponta dos pinos do módulo
     for s in (-1, 1):
         yr = ysd + s * (SD["l"] / 2 + 0.3 + 0.8)
-        b += caixa(xa + 4, yr - 0.8, PISO - 0.1, xb - 6, yr + 0.8, PISO + 3.5)
-        b += caixa(xb + 0.3, yr - s * 3.8, PISO - 0.1, xb + 1.9, yr + s * 0.8, PISO + 3.5)
-    b += caixa(xa + 4, ysd - SD["l"] / 2 + 3, PISO - 0.1, xb - 8, ysd + SD["l"] / 2 - 3, PISO + 1.0)
+        b += caixa(xh + 6, yr - 0.8, PISO - 0.1, xc - 4, yr + 0.8, PISO + 3.5)
+        b += caixa(xh - 1.9, yr - s * 3.8, PISO - 0.1, xh - 0.3, yr + s * 0.8, PISO + 3.5)
+    b += caixa(xh + 8, ysd - SD["l"] / 2 + 3, PISO - 0.1, xc - 4, ysd + SD["l"] / 2 - 3, PISO + 1.0)
 
     # parede da frente: P2, LED e chave (quem olha de frente tem −X à direita)
     for nome, x, forma, med in FRENTE:
@@ -200,11 +205,11 @@ def comel_base():
             b -= furo_parede("y", x, Z_FRENTE, med[0], med[1], 0.5, D - PAREDE - 1, D + 1)
             topo = med[1] / 2
         b -= gravar(nome, 3.4, (x, D, Z_FRENTE + topo + 4.5), (-1, 0, 0), (0, 0, 1), (0, -1, 0))
-    b -= gravar("COMEL", 7.0, (36.0, D, Z_FRENTE + 2.0), (-1, 0, 0), (0, 0, 1), (0, -1, 0), 0.8)
+    b -= gravar("COMEL", 7.0, (W - 30.0, D, Z_FRENTE + 2.0), (-1, 0, 0), (0, 0, 1), (0, -1, 0), 0.8)
 
-    # parede direita: ventilação ao lado do LM2596
+    # lateral direita (X = 0): ventilação ao lado do LM2596
     for i in range(7):
-        b -= furo_parede("x", Y0 + 28 + i * 5.0, Z_TOPO_PLACA + 13.0, 2.6, 16.0, 1.3, W - PAREDE - 1, W + 1)
+        b -= furo_parede("x", Y0 + 28 + i * 5.0, Z_TOPO_PLACA + 13.0, 2.6, 16.0, 1.3, -1, PAREDE + 1)
 
     # rebaixos para pés de borracha (Ø 10 mm)
     for x, y in ((12, 12), (W - 12, 12), (12, D - 12), (W - 12, D - 12)):
@@ -229,7 +234,7 @@ def comel_tampa():
         t -= cil(x, y, H + TAMPA - 1.7, H + TAMPA + 0.01, 3.4, 6.8)
     # ventilação sobre o LM2596 e o indutor
     for i in range(9):
-        x = X0 + 100 + i * 5.5
+        x = XP(100 + i * 5.5)
         t -= caixa_arred(x - 1.3, Y0 + 30, H - 1, x + 1.3, Y0 + 54, H + TAMPA + 1, 1.29)
     # guia do pino de reset
     rx, ry = B(*SW1)
@@ -260,8 +265,17 @@ FOLGA_FURACAO = 2.0                 # oblongos: aceita de 79 a 87 mm no lado lon
 BOTOES = [(140.0, 70.0), (172.0, 50.0)]
 D_BOTAO = 30.0                      # botões de 30 mm de encaixe (use 28 para os de rosca)
 J_PARAFUSOS = [(JP + 5.5, JP + 5.5), (JW - JP - 5.5, JP + 5.5), (JW - JP - 5.5, JD - JP - 5.5), (JP + 5.5, JD - JP - 5.5)]
-CABO = (30.0, 22.0, 6.5)            # saída do cabo na parede de trás (Y = JD): x, z, diâmetro
 # O jogador fica do lado Y = 0 (frente): alavanca à esquerda, botões à direita.
+# Placa COMEL JOY (hardware/comel-joy, 72 × 32 mm) atrás dos botões, com o DB9 fêmea saindo pela parede de trás.
+# Vista de cima ela fica como no KiCad: x da placa → +X, y da placa (de trás para a frente) → −Y.
+JOY_PCB = (72.0, 32.0)
+JOY_X0 = 110.0                      # X da borda esquerda da placa
+JOY_YB = JD - JP - 0.5              # Y da borda de trás da placa (0,5 mm da parede)
+JOY_ESPACADOR = 5.0
+JOY_ZP = JPISO + JOY_ESPACADOR      # face de baixo da placa
+JOY_FUROS = [(42.0, 4.0), (68.0, 4.0), (68.0, 27.5)]
+JOY_DB9 = (19.54, 6.6)              # centro do DB9 na placa (x) e altura do centro acima da placa
+JB = lambda bx, by: (JOY_X0 + bx, JOY_YB - by)          # placa (KiCad) → joystick
 
 
 def joy_base():
@@ -269,12 +283,19 @@ def joy_base():
     for x, y in J_PARAFUSOS:
         b += cil(x, y, JPISO - 0.1, JH, 10.0)
         b -= cil(x, y, JH - 14.0, JH + 0.1, FURO_AUTO)
-    cx, cz, cd = CABO
-    b -= furo_redondo_parede("y", cx, cz, cd, JD - JP - 1, JD + 1)
-    # âncora de abraçadeira para o cabo (alívio de tensão)
-    ya = JD - JP - 14.0
-    b += caixa(cx - 6, ya - 3, JPISO - 0.1, cx + 6, ya + 3, JPISO + 6.0)
-    b -= caixa(cx - 7, ya - 1.4, JPISO + 1.5, cx + 7, ya + 1.4, JPISO + 4.0)
+    # ressaltos da placa COMEL JOY (parafuso autoatarraxante M3 / 2,9 mm)
+    for hx, hy in JOY_FUROS:
+        x, y = JB(hx, hy)
+        b += cil(x, y, JPISO - 0.1, JOY_ZP, 7.0)
+        b -= cil(x, y, JPISO + 0.6, JOY_ZP + 0.1, FURO_AUTO)
+    # DB9 na parede de trás: boca do conector + passagem dos pinos sextavados do cabo
+    x = JOY_X0 + JOY_DB9[0]
+    z = JOY_ZP + PCB + JOY_DB9[1]
+    b -= furo_parede("y", x, z, 19.0, 9.0, 2.0, JD - JP - 1, JD + 1)
+    for sx in (-1, 1):
+        b -= furo_redondo_parede("y", x + sx * 12.5, z, 6.0, JD - JP - 1, JD + 1)
+    # de trás, +X fica à esquerda de quem olha
+    b -= gravar("PARA A COMEL", 4.0, (x, JD, z + 10.5), (-1, 0, 0), (0, 0, 1), (0, -1, 0), 0.6)
     b -= gravar("COMEL", 6.0, (JW - 30, 0, JH / 2), (1, 0, 0), (0, 0, 1), (0, 1, 0), 0.8)
     for x, y in ((15, 15), (JW - 15, 15), (15, JD - 15), (JW - 15, JD - 15)):
         b -= cil(x, y, -0.1, 1.0, 16.5)

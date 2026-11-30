@@ -19,8 +19,8 @@ from pathlib import Path
 
 import pcbnew
 
-from designs import COMEL_PARTS, COMEL_PTH_PARTS
-from pcb_layouts import COMEL_POS, COMEL_SIZE, COMEL_PTH_POS, COMEL_PTH_SIZE
+from designs import COMEL_PARTS, COMEL_PTH_PARTS, JOY_PARTS
+from pcb_layouts import COMEL_POS, COMEL_SIZE, COMEL_PTH_POS, COMEL_PTH_SIZE, JOY_POS, JOY_SIZE
 from sexpr import det_uuid
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,6 +47,10 @@ BOARDS = {
                                "J10": (128.8, 8.8)},
                       power=["GND", "+5V", "+12V_IN", "+12V_SW", "+12V_F", "+12V", "+12V_TELA", "VSYS", "+3V3", "BUCK_SW"],
                       medium=["VBUS"]),
+    "comel-joy": dict(name="comel-joy", parts=JOY_PARTS, pos=JOY_POS, size=JOY_SIZE, corner=3.0,
+                      title="COMEL JOY", ref_on_silk=True, power_w=0.8, passes=40, min_spokes=1,
+                      ref_pos={"J1": (38.6, 10.0), "J2": (2.6, 18.6), "J3": (36.2, 18.6), "J4": (50.2, 18.6)},
+                      power=["GND", "UP", "DOWN", "LEFT", "RIGHT", "FIRE"]),
 }
 
 
@@ -369,6 +373,8 @@ def stitch(board, cfg, gnd, step=5.0):
 def silk(board, cfg):
     if cfg["name"] == "comel-pth":
         return silk_pth(board, cfg)
+    if cfg["name"] == "comel-joy":
+        return silk_joy(board, cfg)
     B, F = pcbnew.B_SilkS, pcbnew.F_SilkS
     # Face inferior: identidade e pinagem dos conectores (texto espelhado)
     text(board, "COMEL", 116.5, 20.0, 3.0, B, mirror=True)
@@ -409,6 +415,20 @@ def silk_pth(board, cfg):
                     (118.0, 78.0, "5 V"), (150.5, 59.5, "12 V")]:
         text(board, t, x, y, 1.0, F, bold=False)
     text(board, "GND 5V MISO MOSI SCK CS", 50.35, 24.4, 0.8, F, bold=False)
+
+
+def silk_joy(board, cfg):
+    B, F = pcbnew.B_SilkS, pcbnew.F_SilkS
+    # nome de cada via do borne entre o DB9 e os bornes (o corpo do borne cobre a frente)
+    for x0, nomes in ((8.0, ["GND", "CIMA", "BAIXO", "ESQ", "DIR"]), (40.0, ["TIRO", "GND"]), (54.0, ["TIRO", "GND"])):
+        for i, t in enumerate(nomes):
+            text(board, t, x0 + i * 5.08, 18.6, 1.0, F, bold=False)
+    text(board, "COMEL JOY", 55.0, 10.0, 2.0, F)
+    text(board, "DB9 → J7 da COMEL", 55.0, 13.4, 0.9, F, bold=False)
+    text(board, "COMEL JOY", 52.0, 12.0, 2.0, B, mirror=True)
+    text(board, "placa do joystick · REV 1.0 · 2026", 52.0, 15.0, 0.9, B, bold=False, mirror=True)
+    text(board, "github.com/aragonxpd154/comel-computer", 52.0, 17.0, 0.9, B, bold=False, mirror=True)
+    text(board, "cabo DB9 macho-fêmea RETO", 52.0, 19.0, 0.9, B, bold=False, mirror=True)
 
 
 def drc(board, path: Path):

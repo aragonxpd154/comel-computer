@@ -26,7 +26,15 @@ def peca(nome, cor, mover=(0, 0, 0), metal=0.0, rug=0.55):
 
 def placa():
     s = trimesh.load(REPO / "docs/3d/comel-pth.glb")
-    T = np.array([[1, 0, 0, g.X0], [0, 0, 1, g.Y0], [0, 1, 0, g.Z_PLACA], [0, 0, 0, 1]], float)
+    T = np.array([[-1, 0, 0, g.X0 + 160.0], [0, 0, 1, g.Y0], [0, 1, 0, g.Z_PLACA], [0, 0, 0, 1]], float)  # sem espelhar
+    s.apply_transform(T)
+    return s
+
+
+def placa_joy():
+    """Placa COMEL JOY no joystick: vista de cima igual à do KiCad (x → +X, y → −Y)."""
+    s = trimesh.load(REPO / "docs/3d/comel-joy.glb")
+    T = np.array([[1, 0, 0, g.JOY_X0], [0, 0, -1, g.JOY_YB], [0, 1, 0, g.JOY_ZP], [0, 0, 0, 1]], float)
     s.apply_transform(T)
     return s
 
@@ -81,5 +89,6 @@ if __name__ == "__main__":
     for x, y in g.BOTOES:
         joy += [cil(16.5, 3.0, [235, 235, 235], (x, y, z0)), cil(12.0, 5.5, VERMELHO, (x, y, z0))]
     cena("joystick", joy)
-    joy_exp = [peca("joystick-base", PRETO), peca("joystick-tampo", GRAFITE, (0, 0, 60))]
+    joy_exp = [peca("joystick-base", PRETO), placa_joy(), peca("joystick-tampo", GRAFITE, (0, 0, 60))]
     cena("joystick-explodido", joy_exp)
+    cena("joystick-aberto", [peca("joystick-base", PRETO), placa_joy()])

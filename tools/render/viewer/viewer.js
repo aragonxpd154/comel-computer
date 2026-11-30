@@ -130,6 +130,36 @@ function buildCase(CASE, groups) {
   return g;
 }
 
+// Peças para impressora 3D (case/impressao-3d): caixa compacta da COMEL PTH e joystick arcade.
+// O GLB já vem no sistema do visualizador (y para cima); a placa entra girada 180° no lugar dela.
+function buildPrint(scene3d, meta, placa, aberta) {
+  const g = new THREE.Group();
+  const pega = (n) => { const o = scene3d.getObjectByName(n); return o ? o.clone() : null; };
+  const base = pega("caixa-base"); if (base) g.add(base);
+  const lift = aberta ? 48 : 0;
+  for (const n of ["caixa-tampa", "pino-reset"]) { const o = pega(n); if (o) { o.position.y += lift; g.add(o); } }
+  if (placa) {
+    const p = placa.clone(); p.rotation.y = Math.PI * meta.placa.girar / 180;
+    p.position.set(meta.placa.x, meta.placa.y, meta.placa.z); g.add(p);
+  }
+  return g;
+}
+
+// aberto: tampo, alavanca e botões levantados para mostrar a placa COMEL JOY presa na base
+function buildJoystick(scene3d, meta, placa, aberta) {
+  const g = new THREE.Group();
+  const nomes = [];
+  scene3d.traverse((o) => { if (o.name && o.name.startsWith("joystick") && !nomes.includes(o.name)) nomes.push(o.name); });
+  for (const n of nomes) {
+    const o = scene3d.getObjectByName(n); if (!o || (!o.isMesh && !o.children.length)) continue;
+    const c = o.clone(); if (aberta && n !== "joystick-base") c.position.y += 70; g.add(c);
+  }
+  if (placa && meta && meta.placaJoy) {
+    const p = placa.clone(); p.position.set(meta.placaJoy.x, meta.placaJoy.y, meta.placaJoy.z); g.add(p);
+  }
+  return g;
+}
+
 export async function createViewer(container, boards, opts = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(opts.pixelRatio || Math.min(2, window.devicePixelRatio || 1));
@@ -162,6 +192,13 @@ export async function createViewer(container, boards, opts = {}) {
   if (boards.tsda) groups.tsda = await loadGLB(loader, boards.tsda);
   groups.assembly = boards.case ? buildCase(boards.case, groups) : new THREE.Group();
   groups["assembly-pth"] = boards.casePth ? buildCase(boards.casePth, groups) : new THREE.Group();
+  if (boards.print) {
+    const ps = await loadGLB(loader, boards.print.glb);
+    groups["print-open"] = buildPrint(ps, boards.print.meta, groups["comel-pth"], true);
+    groups["print-closed"] = buildPrint(ps, boards.print.meta, groups["comel-pth"], false);
+    groups.joystick = buildJoystick(ps, boards.print.meta, groups["comel-joy"], false);
+    groups["joystick-open"] = buildJoystick(ps, boards.print.meta, groups["comel-joy"], true);
+  }
 
   const VIEWS = {
     comel: { group: "comel", target: [66, 1, 32], pos: [-10, 105, 175], ground: -9, s: 150 },
@@ -173,6 +210,11 @@ export async function createViewer(container, boards, opts = {}) {
     "pth-top": { group: "comel-pth", target: [80, 0, 50], pos: [80, 255, 50.01], ground: -9, up: [0, 0, -1], s: 190 },
     "pth-assembly": { group: "assembly-pth", target: [0, 40, 0], pos: [330, 340, 440], ground: 0, s: 280 },
     "pth-assembly-back": { group: "assembly-pth", target: [0, 40, 0], pos: [-290, 270, -450], ground: 0, s: 280 },
+    "print-open": { group: "print-open", target: [83, 30, -66], pos: [-150, 270, -430], ground: 0, s: 170 },
+    "print-back": { group: "print-closed", target: [83, 16, -66], pos: [300, 170, 260], ground: 0, s: 170 },
+    joystick: { group: "joystick", target: [100, 40, -62], pos: [175, 290, 330], ground: 0, s: 190 },
+    "joystick-open": { group: "joystick-open", target: [120, 45, -80], pos: [-60, 300, 260], ground: 0, s: 210 },
+    "joy-board": { group: "comel-joy", target: [36, 0, 16], pos: [70, 95, 110], ground: -1.6, s: 80 },
   };
 
   let current = null;

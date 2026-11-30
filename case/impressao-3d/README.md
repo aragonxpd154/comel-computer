@@ -4,7 +4,8 @@ Duas montagens feitas para impressora 3D comum, sem depender de corte a laser:
 
 1. **Caixa compacta da COMEL PTH**: só a placa, sem fonte interna, sem tela e sem TSDA. A fonte de 12 V fica do lado
    de fora e entra direto no P4. Monitor VGA, teclado USB e joystick ligam por trás.
-2. **Joystick arcade** para o conector DB9 da placa (J7): alavanca de fliperama padrão Sanwa JLF e 2 botões de 30 mm.
+2. **Joystick arcade** para o conector DB9 da placa (J7): alavanca de fliperama padrão Sanwa JLF, 2 botões de 30 mm
+   e a placa **COMEL JOY**, ligada à COMEL por um cabo extensor DB9 pronto.
 
 Todas as peças cabem numa mesa de **220 × 220 mm** (Ender 3, Kobra e similares) e imprimem **sem suporte**.
 
@@ -109,9 +110,14 @@ e os botões.
   escareado para parafuso M4 de cabeça chata. O furo da haste tem Ø 24 mm.
 - **Botões:** 2 furos de Ø 30 mm, para botões de 30 mm de encaixe ("tipo Sanwa"). Para botões de rosca de 28 mm,
   mude `D_BOTAO = 28.0`.
-- **Cabo:** sai por um furo de Ø 6,5 mm na parede de trás, com uma âncora no piso para abraçadeira de nylon (alívio
-  de tensão).
+- **Placa COMEL JOY:** 3 ressaltos no piso, atrás dos botões, e o recorte do **DB9** na parede de trás (gravado
+  **PARA A COMEL**), com os furos dos pinos sextavados. A ligação até a COMEL é um cabo extensor DB9 pronto, sem
+  solda no cabo. Veja o guia da placa em [`docs/comel-joy.md`](../../docs/comel-joy.md).
 - Outro padrão de alavanca: mude `FURACAO` e `FOLGA_FURACAO` no script.
+
+<p align="center">
+  <img src="imagens/joystick-placa.png" width="49%"> <img src="imagens/joystick-traseira.png" width="49%">
+</p>
 
 ### Compras do joystick
 
@@ -119,44 +125,43 @@ e os botões.
 |:---:|---|
 | 1 | Alavanca arcade "tipo Sanwa" (JLF) de 8 direções com microchaves e chicote de 5 vias |
 | 2 | Botão arcade de 30 mm de encaixe, com microchave |
-| 1 | Conector **DB9 fêmea** de solda + capa (ou um cabo serial DB9 fêmea cortado ao meio) |
-| 1,5 m | Cabo manga de 6 vias (ou mais) |
-| 4 | Terminal faston fêmea de 4,8 mm (para os botões; confira o tamanho da sua microchave) |
+| 1 | Placa **COMEL JOY** montada (DB9 fêmea 90° com trava + bornes de 5,08 mm; lista em [`docs/comel-joy.md`](../../docs/comel-joy.md)) |
+| 1 | **Cabo extensor DB9 macho-fêmea reto**, 1,8 a 3 m, com os 9 fios pino a pino (não use null-modem) |
+| 4 | Fio de 20 cm com terminal faston fêmea de 4,8 mm (botões; confira o tamanho da sua microchave) |
 | 4 | Parafuso M4 × 12 cabeça chata + porca (alavanca) |
 | 4 | Parafuso M3 × 12 autoatarraxante, cabeça chata (tampo) |
-| 1 | Abraçadeira de nylon pequena · 4 pés de borracha de Ø 16 mm |
+| 3 | Parafuso M3 × 6 autoatarraxante (placa) |
+| 4 | Pés de borracha de Ø 16 mm |
 
 ### Ligação
 
 Os sinais do joystick do C64 são chaves que ligam cada direção ao terra. Todas as microchaves usam os terminais **COM**
-(comum) e **NA** (normalmente aberto): COM vai para o terra e NA vai para o pino da direção.
+(comum) e **NA** (normalmente aberto). Na placa, cada borne tem o nome do sinal na serigrafia:
 
-| Pino do DB9 fêmea | Sinal | Chicote JLF (cor) | Botões |
-|:---:|---|---|---|
-| 1 | cima | verde | - |
-| 2 | baixo | amarelo | - |
-| 3 | esquerda | laranja | - |
-| 4 | direita | vermelho | - |
-| 6 | tiro | - | NA dos 2 botões, em paralelo |
-| 8 | terra (GND) | preto | COM dos 2 botões |
-| 5, 7, 9 | não ligar | - | - |
+| Borne | Fio | Vai para o pino do DB9 |
+|---|---|:---:|
+| J2 GND | chicote da alavanca: preto | 8 |
+| J2 CIMA | chicote: verde | 1 |
+| J2 BAIXO | chicote: amarelo | 2 |
+| J2 ESQ | chicote: laranja | 3 |
+| J2 DIR | chicote: vermelho | 4 |
+| J3 TIRO / J3 GND | botão A: NA / COM | 6 / 8 |
+| J4 TIRO / J4 GND | botão B: NA / COM | 6 / 8 |
 
-> **Atenção à alavanca:** as cores acima são as do chicote original da Sanwa; nas alavancas "tipo Sanwa" elas costumam ser iguais, mas confira. Numa alavanca de fliperama, empurrar para **cima** aciona a microchave **de baixo** (o eixo
-> empurra o lado oposto). O chicote da JLF já vem com as cores certas para cada direção; se a sua alavanca tiver
-> microchaves soltas, ligue pelo sentido do movimento, não pela posição da chave. Os números estão gravados ao lado
-> de cada pino no próprio conector DB9.
+> **Atenção à alavanca:** as cores acima são as do chicote original da Sanwa; nas alavancas "tipo Sanwa" elas
+> costumam ser iguais, mas confira no teste. Numa alavanca de fliperama, empurrar para **cima** aciona a microchave
+> **de baixo** (o eixo empurra o lado oposto). Se uma direção sair trocada, basta trocar os 2 fios no borne J2.
 
 ### Montagem do joystick
 
 1. Encaixe os 2 botões no tampo (eles prendem por pressão).
 2. Prenda a alavanca por baixo do tampo com os 4 parafusos M4 de cabeça chata, com o chicote virado para o lado de
    trás.
-3. Passe o cabo pelo furo de trás, prenda na âncora do piso com a abraçadeira e solde o DB9 fêmea na outra ponta.
-4. Faça as ligações da tabela: um fio de terra passa por todas as microchaves (COM) e cada direção e o tiro vão para o
-   seu pino.
-5. Antes de fechar, confira com o multímetro em continuidade: cada direção liga o seu pino ao pino 8 só quando
-   acionada.
-6. Feche o tampo com os 4 parafusos M3 e cole os pés de borracha.
+3. Apoie a placa COMEL JOY nos 3 ressaltos, com a boca do DB9 no recorte da parede de trás, e prenda com os
+   3 parafusos M3 × 6.
+4. Aperte os 5 fios do chicote no J2 e os fios dos botões no J3 e no J4, como na tabela.
+5. Feche o tampo com os 4 parafusos M3 × 12 e cole os pés de borracha.
+6. Ligue o cabo extensor: ponta **macho** no joystick, ponta **fêmea** no conector **JOYSTICK** da COMEL.
 
 ### Teste
 

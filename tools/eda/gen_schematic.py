@@ -54,6 +54,7 @@ class Sheet:
         self.title = title
         self.comments = comments
         self.paper = paper
+        self.long_conn = False      # GND dos conectores "Connector:" num fio longo (não cobre os rótulos vizinhos)
 
     # ------------------------------------------------------------ primitives
     def uid(self, *k):
@@ -142,8 +143,9 @@ class Sheet:
             if net is None:
                 self.noconnect(sx, sy)
                 continue
-            long = net in POWER and (part.lib.startswith("COMEL:") or part.lib.startswith("Connector_Generic:"))
-            L = (17.78 if part.lib.startswith("Connector_Generic:") else 12.7) if long else STUB
+            generic = part.lib.startswith("Connector_Generic:") or (self.long_conn and part.lib.startswith("Connector:"))
+            long = net in POWER and (part.lib.startswith("COMEL:") or generic)
+            L = (17.78 if generic else 12.7) if long else STUB
             ex, ey = round(sx + d[0] * L, 4), round(sy + d[1] * L, 4)
             self.wire(sx, sy, ex, ey)
             if net in POWER:

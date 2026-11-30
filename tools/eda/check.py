@@ -21,7 +21,7 @@ def main():
     import pcbnew
     ok = True
     with tempfile.TemporaryDirectory() as td:
-        for key, name in (("comel", "comel"), ("comel-pth", "comel-pth")):
+        for key, name in (("comel", "comel"), ("comel-pth", "comel-pth"), ("comel-joy", "comel-joy")):
             hw = ROOT / "hardware" / name
             net = Path(td) / f"{name}.net"
             subprocess.run(["kicad-cli", "sch", "export", "netlist", "-o", str(net), str(hw / f"{name}.kicad_sch")],

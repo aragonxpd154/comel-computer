@@ -13,6 +13,11 @@ const shots = [
   ["pth-top", "comel-pth-3d-top.png", 1600, 1000],
   ["pth-assembly", "comel-pth-montagem-3d.png", 1600, 1100],
   ["pth-assembly-back", "comel-pth-montagem-3d-traseira.png", 1600, 1100],
+  ["print-open", "impressao3d-caixa-3d.png", 1600, 1100],
+  ["print-back", "impressao3d-caixa-3d-traseira.png", 1600, 1000],
+  ["joystick", "impressao3d-joystick-3d.png", 1600, 1100],
+  ["joystick-open", "impressao3d-joystick-placa-3d.png", 1600, 1100],
+  ["joy-board", "comel-joy-3d.png", 1600, 1000],
 ];
 // CHROME=/usr/bin/google-chrome usa o Chrome do sistema no lugar do Chromium do Playwright
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });

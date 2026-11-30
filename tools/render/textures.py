@@ -66,6 +66,14 @@ def grade(im: Image.Image, w, h, r, ppm) -> Image.Image:
     # canto mal reconstruído pelo renderizador: branco dentro do contorno → substrato
     white = (v >= 250) & inside
     out[white] = SUBSTRATE
+    # o gerbonara às vezes fecha um canto arredondado pela corda: o que fica entre a corda e o arco
+    # sai cinza (parece pad) → substrato
+    hh, ww = inside.shape
+    yy, xx = np.mgrid[0:hh, 0:ww]
+    R = r * ppm
+    for cx, cy in ((0, 0), (ww - 1, 0), (0, hh - 1), (ww - 1, hh - 1)):
+        dx, dy = np.abs(xx - cx), np.abs(yy - cy)
+        out[inside & (dx < R) & (dy < R) & (dx + dy < R)] = SUBSTRATE
 
     A = np.where(inside & ~hole, 255, 0).astype(np.uint8)
     res = np.dstack([np.clip(out, 0, 255).astype(np.uint8), A])

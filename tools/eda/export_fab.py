@@ -22,7 +22,7 @@ import zipfile
 from collections import OrderedDict
 from pathlib import Path
 
-from designs import COMEL_PARTS, COMEL_PTH_PARTS
+from designs import COMEL_PARTS, COMEL_PTH_PARTS, JOY_PARTS
 
 ROOT = Path(__file__).resolve().parents[2]
 ENV = dict(os.environ,
@@ -147,5 +147,6 @@ def export(name: str, parts):
 if __name__ == "__main__":
     export("comel", COMEL_PARTS)
     export("comel-pth", COMEL_PTH_PARTS)
+    export("comel-joy", JOY_PARTS)
     import lista_compras                                  # lista de compras por etapa da versão PTH
     lista_compras.main()
