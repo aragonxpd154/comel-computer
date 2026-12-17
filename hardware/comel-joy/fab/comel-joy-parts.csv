@@ -1,0 +1,8 @@
+Referência,Valor,Footprint,Função,Redes (pino:rede),Nota
+H1,M3,MountingHole_3.2mm_M3,"Furo de fixação M3 — parafuso autoatarraxante 2,9 × 9,5 mm no ressalto da base do joystick",,
+H2,M3,MountingHole_3.2mm_M3,"Furo de fixação M3 — parafuso autoatarraxante 2,9 × 9,5 mm no ressalto da base do joystick",,
+H3,M3,MountingHole_3.2mm_M3,"Furo de fixação M3 — parafuso autoatarraxante 2,9 × 9,5 mm no ressalto da base do joystick",,
+J1,PARA A COMEL,DSUB-9_Female_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm,"DB9 fêmea 90° com parafusos — sai pela traseira do joystick (1 cima, 2 baixo, 3 esq., 4 dir., 6 tiro, 8 GND)",0:GND 1:UP 2:DOWN 3:LEFT 4:RIGHT 5:NC 6:FIRE 7:NC 8:GND 9:NC,
+J2,ALAVANCA,"TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal","Borne 5 vias 5,08 mm — fios do chicote JLF-H da alavanca (GND, cima, baixo, esquerda, direita)",1:GND 2:UP 3:DOWN 4:LEFT 5:RIGHT,
+J3,TIRO A,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Borne 2 vias 5,08 mm — botão de tiro A (terminais NO e COM da microchave)",1:FIRE 2:GND,
+J4,TIRO B,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Borne 2 vias 5,08 mm — botão de tiro B, em paralelo com o A",1:FIRE 2:GND,

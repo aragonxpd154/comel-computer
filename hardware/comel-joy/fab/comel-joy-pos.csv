@@ -1,0 +1,8 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"H1","M3","MountingHole_3.2mm_M3",142.000000,-104.000000,0.000000,top
+"H2","M3","MountingHole_3.2mm_M3",168.000000,-104.000000,0.000000,top
+"H3","M3","MountingHole_3.2mm_M3",168.000000,-127.500000,0.000000,top
+"J1","PARA A COMEL","DSUB-9_Female_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm",114.000000,-109.900000,180.000000,top
+"J2","ALAVANCA","TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal",108.000000,-126.000000,0.000000,top
+"J3","TIRO A","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",140.000000,-126.000000,0.000000,top
+"J4","TIRO B","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",154.000000,-126.000000,0.000000,top

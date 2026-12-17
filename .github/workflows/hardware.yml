@@ -1,0 +1,50 @@
+name: hardware
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: KiCad 7
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-symbols
+      - name: Netlist = designs.py e DRC 0
+        env:
+          KICAD7_FOOTPRINT_DIR: /usr/share/kicad/footprints
+        run: python3 tools/eda/check.py
+      - name: Peças para impressora 3D geram sem erro
+        run: |
+          python3 -m pip install --break-system-packages manifold3d trimesh matplotlib
+          python3 case/impressao-3d/gerar_impressao3d.py
+  firmware:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain ARM
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib dosfstools mtools
+      - name: Compila comel.uf2 (Pico 2) e comel-rp2040.uf2 (Pico)
+        working-directory: firmware
+        run: |
+          bash scripts/deps.sh
+          cmake -B build -G Ninja
+          cmake --build build
+          cmake -B build-rp2040 -G Ninja -DCOMEL_CHIP=rp2040
+          cmake --build build-rp2040
+      - name: Teste no PC (boot, teclado USB, LOAD/SAVE, SID, joystick)
+        working-directory: firmware/tests/host
+        run: |
+          ./build.sh
+          python3 make_sd.py
+          ./comel_host | tee resultado.txt
+          grep -q "SAVE: /c64/teste.prg criado" resultado.txt
+          grep -q "tiro apertado=EF" resultado.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comel-firmware
+          path: |
+            firmware/build/comel.uf2
+            firmware/build-rp2040/comel-rp2040.uf2
+            firmware/tests/host/out/*.ppm

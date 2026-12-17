@@ -1,0 +1,27 @@
+COMEL - como usar este pacote
+=============================
+Repositório: https://github.com/aragonxpd154/comel-computer
+
+1. Ver o projeto:      abra docs/3d/viewer.html no navegador (funciona offline)
+                       ou o README.md (fica completo no GitHub).
+   Livro do projeto:   https://loja.uiclap.com/titulo/ua233093 (impresso)
+                       https://heyzine.com/flip-book/0d52b7bbd3.html (ler online)
+2. Escolher a placa:   COMEL (SMD, 132 × 64 mm, montagem na JLCPCB)
+                       COMEL PTH (só furo passante, 160 × 100 mm, para soldar em casa,
+                       com VGA para monitor e uma única fonte de 12 V no plug P4)
+                       - guia em docs/comel-pth.md
+3. Mandar fabricar:    hardware/comel/fab/comel-gerbers.zip   ou
+                       hardware/comel-pth/fab/comel-pth-gerbers.zip
+                       Lista de compras por etapa da PTH:
+                       hardware/comel-pth/fab/comel-pth-lista-de-compras.csv
+4. Imprimir a caixa:   case/impressao-3d/stl (caixa da COMEL PTH e joystick arcade, mesa 220 × 220 mm)
+                       guia em case/impressao-3d/README.md
+   Placa do joystick (COMEL JOY): docs/comel-joy.md e hardware/comel-joy/fab/comel-joy-gerbers.zip
+5. Gravar o firmware:  segure BOOTSEL no Pico, ligue no USB e copie:
+                         Pico 2 (RP2350): firmware/bin/comel.uf2
+                         Pico   (RP2040): firmware/bin/comel-rp2040.uf2   (docs/pico-rp2040.md)
+                       Cartão microSD: pasta /c64 com os .prg (detalhes em firmware/README.md)
+6. Abrir no KiCad 7:   hardware/comel/comel.kicad_pro, hardware/comel-pth/comel-pth.kicad_pro
+                       ou hardware/comel-joy/comel-joy.kicad_pro
+7. Publicar no GitHub: bash publicar-no-github.sh   (repositório comel-computer)
+8. Regenerar tudo:     make setup  e depois  make all

@@ -1,0 +1,6 @@
+Item,Qtd,Referências,Valor,Footprint,Descrição,MPN,Nota
+1,1,J1,PARA A COMEL,DSUB-9_Female_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm,"DB9 fêmea 90° com parafusos — sai pela traseira do joystick (1 cima, 2 baixo, 3 esq., 4 dir., 6 tiro, 8 GND)",,
+2,1,J3,TIRO A,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Borne 2 vias 5,08 mm — botão de tiro A (terminais NO e COM da microchave)",,
+3,1,J4,TIRO B,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Borne 2 vias 5,08 mm — botão de tiro B, em paralelo com o A",,
+4,1,J2,ALAVANCA,"TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal","Borne 5 vias 5,08 mm — fios do chicote JLF-H da alavanca (GND, cima, baixo, esquerda, direita)",,
+5,3,H1 H2 H3,M3,MountingHole_3.2mm_M3,"Furo de fixação M3 — parafuso autoatarraxante 2,9 × 9,5 mm no ressalto da base do joystick",,

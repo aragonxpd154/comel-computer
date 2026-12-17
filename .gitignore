@@ -1,0 +1,21 @@
+build/
+build-rp2040/
+tools/bin/
+tools/eda/logs/
+tools/render/viewer/node_modules/
+__pycache__/
+*.pyc
+*-backups/
+*.kicad_prl
+fp-info-cache
+_autosave-*
+*.lck
+firmware/deps/
+firmware/tests/host/obj/
+firmware/tests/host/out/
+firmware/tests/host/tmp/
+firmware/tests/host/sd.img
+firmware/tests/host/comel_host
+
+# cenas temporárias das imagens das peças 3D
+case/impressao-3d/render/cenas/
