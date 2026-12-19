@@ -34,28 +34,15 @@ static void core1_main(void) {
 }
 
 int main(void) {
-    gpio_init(25);
-    gpio_set_dir(25, GPIO_OUT);
-    for (int i = 0; i < 6; i++) {
-        gpio_put(25, 1); sleep_ms(100);
-        gpio_put(25, 0); sleep_ms(100);
-    }
-
 #if defined(COMEL_RP2040)
-    vreg_set_voltage(VREG_VOLTAGE_1_25);     /* margem extra para RP2040 de 2020 */
+    vreg_set_voltage(VREG_VOLTAGE_1_20);     /* RP2040 a 252 MHz pede um pouco mais de tensão no núcleo */
 #else
     vreg_set_voltage(VREG_VOLTAGE_1_15);
 #endif
-    sleep_ms(10);
-
-    /*set_sys_clock_khz(VGA_SYS_KHZ, true);*/   /* 252 MHz */
-    set_sys_clock_khz(126000, true);
-    gpio_put(25, 1);                        /* LED aceso = clock subiu */
-    sleep_ms(300);
-    gpio_put(25, 0);
+    sleep_ms(2);
+    set_sys_clock_khz(VGA_SYS_KHZ, true);   /* 252 MHz: 10 × 25,2 MHz (VGA) e 21 × 12 MHz (USB) */
 
     vga_init();
-    gpio_put(25, 1);                        /* LED aceso de novo = vga_init() passou */
 
     bool sd = f_mount(&fs, "", 1) == FR_OK;
     roms_load(sd);
