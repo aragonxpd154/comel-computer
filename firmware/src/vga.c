@@ -69,6 +69,7 @@ void vga_init(void) {
     uint off_h = pio_add_program(pio, &vga_hsync_program);
     uint off_v = pio_add_program(pio, &vga_vsync_program);
     uint off_rgb = pio_add_program(pio, &vga_rgb_program);
+    gpio_put(25, 1);   /* [TESTE 1] Se acender aqui, os programas PIO couberam */
 
     pio_sm_config c = vga_hsync_program_get_default_config(off_h);
     sm_config_set_set_pins(&c, PIN_VGA_HSYNC, 1);
@@ -113,5 +114,6 @@ void vga_init(void) {
                           line_list, 1, false);
 
     dma_channel_start(VGA_DMA_CTRL);
+    gpio_put(25, 0);   /* [TESTE 2] Se apagar aqui, travou no start do DMA ou logo depois */
     pio_enable_sm_mask_in_sync(pio, (1u << sm_h) | (1u << sm_v) | (1u << sm_rgb));
 }
