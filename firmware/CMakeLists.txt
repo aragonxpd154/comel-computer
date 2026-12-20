@@ -105,8 +105,14 @@ if(COMEL_CHIP STREQUAL "rp2040")
     # RP2040: 264 KiB de RAM não comportam código + dados; roda da flash (cache XIP)
     # e as rotinas críticas ficam na RAM: VGA/áudio via __not_in_flash_func, 6502 e VIC-II pelo
     # linker script config/rp2040/memmap_comel.ld
-    target_compile_definitions(${COMEL_TARGET} PRIVATE COMEL_RP2040=1 PICO_FLASH_SPI_CLKDIV=4)
+    target_compile_definitions(${COMEL_TARGET} PRIVATE COMEL_RP2040=1)
     pico_set_linker_script(${COMEL_TARGET} ${CMAKE_CURRENT_LIST_DIR}/config/rp2040/memmap_comel.ld)
+    # Flash a 252 MHz: o divisor da SPI da flash é ajustado pelo boot2 (o estágio que configura o XIP antes do main).
+    # Com o divisor padrão (2) a flash ficaria a 126 MHz e o Pico trava ao subir o clock. Com 4 ela fica a 63 MHz.
+    # A definição precisa estar no alvo do boot2; no alvo do firmware ela não tem efeito.
+    pico_define_boot_stage2(comel_boot2_rp2040 ${PICO_DEFAULT_BOOT_STAGE2_FILE})
+    target_compile_definitions(comel_boot2_rp2040 PRIVATE PICO_FLASH_SPI_CLKDIV=4)
+    pico_set_boot_stage2(${COMEL_TARGET} comel_boot2_rp2040)
 else()
     # RP2350: roda tudo da RAM, o emulador não sofre com falhas do cache da flash
     pico_set_binary_type(${COMEL_TARGET} copy_to_ram)

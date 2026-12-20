@@ -34,6 +34,11 @@ Este guia explica qual Pico escolher, como gravar, como compilar e o que muda po
 **Como saber qual é o seu:** o chip do Pico 2 tem a inscrição **RP2350**; o do Pico tem **RP2040**. Ao gravar
 (BOOTSEL), o disco que aparece no computador se chama `RP2350` ou `RPI-RP2`.
 
+> **"© 2020" não é a idade do chip.** Essa marca está impressa na placa de todo Raspberry Pi Pico, inclusive nos
+> fabricados anos depois: é o ano do projeto da placa. A revisão do silício vem gravada no próprio chip, abaixo de
+> "RP2040": **RP2‑B0**, **RP2‑B1** ou **RP2‑B2**. As revisões corrigem defeitos (o B2 corrige erratas do USB), mas
+> todas rodam os 252 MHz do COMEL com o núcleo a 1,20 V.
+
 > O firmware errado não estraga nada: o Pico simplesmente não aceita o arquivo, ou não liga o vídeo. Basta gravar o
 > arquivo certo.
 
@@ -184,6 +189,9 @@ Tudo fica em [`firmware/CMakeLists.txt`](../firmware/CMakeLists.txt) e
   rotinas de VGA e de áudio já ficam na RAM por `__not_in_flash_func`. Sobram cerca de 8 KB de RAM livre.
 - **Clock.** 252 MHz nos dois: é 10 × 25,2 MHz (pixel do VGA) e 21 × 12 MHz (USB). No RP2040 a tensão do núcleo sobe
   para 1,20 V, como fazem os projetos de vídeo conhecidos (PicoDVI, MCUME) nessa frequência.
+- **Flash a 63 MHz.** Como o programa roda da flash, o boot2 próprio (`comel_boot2_rp2040`) usa o divisor 4 na SPI da
+  flash. Com o divisor padrão (2), a 252 MHz a flash ficaria a 126 MHz, no limite do chip, e o Pico pode travar logo
+  ao subir o clock, antes do `vga_init()`. A definição `PICO_FLASH_SPI_CLKDIV` só vale no alvo do boot2.
 - **Som a 24 kHz.** O Cortex-M0+ não tem FPU nem a mesma velocidade de multiplicação do M33; baixar a taxa do reSID
   de 32 para 24 kHz alivia o núcleo 1 sem perder o caráter do SID (o filtro e as formas de onda continuam iguais).
 - **ROMs do microSD** são lidas direto no lugar final, sem buffer extra.
@@ -201,6 +209,9 @@ Tudo fica em [`firmware/CMakeLists.txt`](../firmware/CMakeLists.txt) e
 | Cores trocadas | resistor do DAC trocado | R1/R4 = 499 Ω, R2/R5 = 1 kΩ, R3/R6 = 2 kΩ, R7 = 390 Ω, R8 = 820 Ω |
 | Teclado não responde | teclado consome mais de 100 mA ou é "gamer" com várias interfaces | Teste outro teclado; F1 (polyfuse) pode estar aberto por curto, espere esfriar |
 | Pico reinicia ou trava ao ligar | fonte fraca ou queda no 5 V | Fonte de 12 V com pelo menos 2 A; confira 4,9 a 5,2 V no TP1 com tudo ligado |
+| Trava logo depois de piscar, antes do vídeo (RP2040) | flash rápida demais a 252 MHz | Compile a versão atual: o boot2 próprio põe a flash a 63 MHz. Para testar, grave um firmware que só pisca o LED a 252 MHz |
+| O chip do Pico esquenta | corrente demais: curto, ou mais de 3,3 V em algum GPIO. Overclock não esquenta o RP2040 | Desligue já. Sem o Pico no soquete e com a placa ligada, meça cada pino de GPIO do soquete: nenhum pode passar de 3,3 V. Meça também 3V3 (pino 36) contra GND: não pode ser curto. Só então coloque outro Pico |
+| Monitor diz "sem sinal" com o clock em 125 MHz | o PIO divide o clock por 25,2 MHz: em 125 MHz a varredura cai para 15,6 kHz | Normal. A VGA 640 × 480 precisa dos 252 MHz (31,5 kHz de varredura horizontal) |
 | Nada acende | fonte com polaridade invertida, jumper do JP2 faltando ou chave desligada | Use fonte com centro positivo; o D8 bloqueia a inversão sem queimar nada |
 | Som falhando no RP2040 | programa muito pesado | Normal em alguns demos; no Pico 2 não acontece |
 
