@@ -19,3 +19,11 @@ firmware/tests/host/comel_host
 
 # cenas temporárias das imagens das peças 3D
 case/impressao-3d/render/cenas/
+
+# firmware com ROMs próprias da Commodore: uso pessoal, nunca publicar
+build-roms/
+build-roms-*/
+roms-proprias/
+*-roms-proprias.uf2
+*-roms-proprias.elf
+*-roms-proprias.bin

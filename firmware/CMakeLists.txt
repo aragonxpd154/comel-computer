@@ -7,6 +7,9 @@
 #   Raspberry Pi Pico (RP2040) - mesmo encaixe, mesmos pinos:
 #     cmake -B build-rp2040 -G Ninja -DCOMEL_CHIP=rp2040 && cmake --build build-rp2040
 #                                                                    -> build-rp2040/comel-rp2040.uf2
+#   Com as ROMs do seu próprio C64 embutidas (uso pessoal, NÃO publique o .uf2 gerado):
+#     cmake -B build-roms -G Ninja -DCOMEL_CHIP=rp2040 -DCOMEL_ROMS=/pasta/com/as/roms && cmake --build build-roms
+#                                                                    -> build-roms/comel-rp2040-roms-proprias.uf2
 cmake_minimum_required(VERSION 3.13)
 
 set(COMEL_CHIP "rp2350" CACHE STRING "Chip do Pico: rp2350 (Pico 2) ou rp2040 (Pico)")
@@ -19,6 +22,13 @@ else()
     set(PICO_PLATFORM rp2350-arm-s)
     set(PICO_BOARD pico2)
     set(COMEL_TARGET comel)
+endif()
+
+# ROMs próprias: pasta com basic.bin (8 KiB), kernal.bin (8 KiB) e chargen.bin (4 KiB) do seu C64.
+# Elas entram no lugar das Open ROMs e o .uf2 passa a ter código da Commodore: é só para o seu Pico.
+set(COMEL_ROMS "" CACHE PATH "Pasta com basic.bin, kernal.bin e chargen.bin próprios (vazio = Open ROMs)")
+if(COMEL_ROMS)
+    set(COMEL_TARGET ${COMEL_TARGET}-roms-proprias)
 endif()
 
 if(NOT DEFINED PICO_SDK_PATH AND NOT DEFINED ENV{PICO_SDK_PATH})
@@ -38,8 +48,26 @@ pico_sdk_init()
 set(OPENROMS_H ${CMAKE_CURRENT_BINARY_DIR}/generated/openroms.h)
 file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/generated)
 set(_roms "/* Gerado pelo CMake a partir de roms/openroms-*.bin (Open ROMs, MEGA65 — LGPL-3+) */\n#pragma once\n")
+if(COMEL_ROMS)
+    set(_roms "/* Gerado pelo CMake a partir das ROMs próprias em COMEL_ROMS - uso pessoal, não distribuir */\n#pragma once\n#define COMEL_ROMS_PROPRIAS 1\n")
+endif()
+set(_tam_basic 8192)
+set(_tam_kernal 8192)
+set(_tam_chargen 4096)
 foreach(name basic kernal chargen)
-    file(READ ${CMAKE_CURRENT_LIST_DIR}/roms/openroms-${name}.bin _hex HEX)
+    if(COMEL_ROMS)
+        set(_arq ${COMEL_ROMS}/${name}.bin)
+        if(NOT EXISTS ${_arq})
+            message(FATAL_ERROR "COMEL_ROMS: falta ${_arq}")
+        endif()
+        file(SIZE ${_arq} _tam)
+        if(NOT _tam EQUAL _tam_${name})
+            message(FATAL_ERROR "COMEL_ROMS: ${name}.bin tem ${_tam} bytes, o certo é ${_tam_${name}}")
+        endif()
+    else()
+        set(_arq ${CMAKE_CURRENT_LIST_DIR}/roms/openroms-${name}.bin)
+    endif()
+    file(READ ${_arq} _hex HEX)
     string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1," _arr "${_hex}")
     string(APPEND _roms "static const unsigned char openroms_${name}[] = {${_arr}};\n")
 endforeach()

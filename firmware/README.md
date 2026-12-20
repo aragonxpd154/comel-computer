@@ -63,6 +63,30 @@ LOAD"J*",8         o primeiro arquivo que começa com J
 SAVE"TESTE",8      grava /c64/teste.prg (substitui se existir)
 ```
 
+## ROMs do seu C64 embutidas no firmware
+
+Se você tem as ROMs do seu próprio Commodore 64, dá para colocá-las dentro do `.uf2`, no lugar das Open ROMs. Assim o
+BASIC completo funciona sem cartão microSD.
+
+1. Crie uma pasta fora do repositório (por exemplo `~/c64-roms`) com `basic.bin` (8 KiB), `kernal.bin` (8 KiB) e
+   `chargen.bin` (4 KiB).
+2. Compile apontando para ela:
+
+   ```bash
+   # Pico (RP2040)
+   cmake -B build-roms -G Ninja -DCOMEL_CHIP=rp2040 -DCOMEL_ROMS=$HOME/c64-roms && cmake --build build-roms
+   # Pico 2 (RP2350)
+   cmake -B build-roms -G Ninja -DCOMEL_ROMS=$HOME/c64-roms && cmake --build build-roms
+   ```
+
+3. Grave o `build-roms/comel-rp2040-roms-proprias.uf2` (ou `comel-roms-proprias.uf2` no Pico 2) pelo BOOTSEL.
+
+O CMake confere se os três arquivos existem e têm o tamanho certo. Se algum também estiver no microSD, vale o do cartão.
+
+> **Uso pessoal.** As ROMs da Commodore têm direitos autorais: o `.uf2` com elas é só para o seu Pico. Não publique o
+> arquivo nem as ROMs. O `.gitignore` já impede `build-roms/` e qualquer `*-roms-proprias.uf2` de entrar no
+> repositório.
+
 ## Teclas
 
 | Teclado USB | C64 |

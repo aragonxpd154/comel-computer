@@ -9,6 +9,10 @@
  *     /c64/kernal.bin   (8 KiB, 901227-03)
  *     /c64/chargen.bin  (4 KiB, 901225-01)
  * Cada uma é opcional: o que não estiver no cartão vem das Open ROMs.
+ *
+ * Também dá para embutir as ROMs do seu próprio C64 no firmware, sem cartão:
+ * compile com -DCOMEL_ROMS=/pasta (ver CMakeLists.txt). Nesse caso os arrays
+ * openroms_* trazem as suas ROMs e o .uf2 gerado é só para uso pessoal.
  */
 #include <string.h>
 extern "C" {
@@ -53,5 +57,9 @@ const char *roms_load(bool sd_mounted) {
     if (rom_kernal[0x1FD5] == 0x4C) rom_kernal[0x1FD5] = 0xD2;
     if (rom_kernal[0x1FD8] == 0x4C) rom_kernal[0x1FD8] = 0xF2;
 
+#ifdef COMEL_ROMS_PROPRIAS
+    return from_sd == 3 ? "ROMs originais (microSD)" : from_sd ? "ROMs mistas" : "ROMs próprias (embutidas)";
+#else
     return from_sd == 3 ? "ROMs originais (microSD)" : from_sd ? "ROMs mistas" : "Open ROMs";
+#endif
 }
