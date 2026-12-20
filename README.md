@@ -17,6 +17,7 @@
   <img alt="RP2040" src="https://img.shields.io/badge/Pico-RP2040-c51a4a?logo=raspberrypi&logoColor=white">
   <img alt="PTH" src="https://img.shields.io/badge/placa-PTH%20para%20soldar%20em%20casa-1baf7a">
   <img alt="Impressão 3D" src="https://img.shields.io/badge/caixa-impressa%20em%203D-d6ac48">
+  <img alt="Testado na placa" src="https://img.shields.io/badge/testado%20na%20placa-RP2040%20%C2%B7%20VGA%20%C2%B7%20USB-1baf7a">
   <img alt="Licença" src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-d6ac48">
 </p>
 
@@ -33,7 +34,7 @@
 | Para conhecer | Para construir | Para ir além |
 |---|---|---|
 | [O COMEL em 1 minuto](#o-comel-em-1-minuto) | [COMEL PTH, a placa para soldar em casa](#comel-pth---a-placa-para-soldar-em-casa) | [COMEL SMD, a versão compacta](#comel-smd---a-versão-compacta) |
-| [Veja a montagem](#veja-a-montagem) | [Caixa impressa em 3D e monitor](#caixa-impressa-em-3d-e-monitor) | [TSDA 4011R1, a porta para a rede](#tsda-4011r1---a-porta-para-a-rede) |
+| [Veja a montagem](#veja-a-montagem) · [Testada na bancada](#testada-na-bancada) | [Caixa impressa em 3D e monitor](#caixa-impressa-em-3d-e-monitor) | [TSDA 4011R1, a porta para a rede](#tsda-4011r1---a-porta-para-a-rede) |
 | [Como funciona por dentro](#como-funciona-por-dentro) | [Joystick arcade e COMEL JOY](#joystick-arcade-e-comel-joy) | [Pipeline reprodutível](#pipeline-reprodutível) |
 | [O livro](#o-livro) | [Guia passo a passo](#guia-passo-a-passo) | [Limitações](#limitações-e-pontos-a-confirmar) · [Referências](#referências) |
 
@@ -69,6 +70,33 @@ Liga, aparece o `READY.` e você está no BASIC V2 de 1982.
 
 A placa COMEL PTH desce nos 4 pinos da base, a tampa fecha com o pino do reset, entram o cabo VGA e a fonte de 12 V,
 e o monitor acende no BASIC. Nada de tensão de rede dentro da caixa: a fonte fica do lado de fora.
+
+---
+
+## Testada na bancada
+
+A primeira COMEL PTH montada já roda o C64 com um **Raspberry Pi Pico (RP2040)**: vídeo VGA 640 × 480 a 60 Hz num
+monitor Samsung SyncMaster 743B e teclado USB ABNT2. O relatório completo, com as medidas, a linha do tempo e o que
+ainda falta testar, está em [`docs/testes-bancada.md`](docs/testes-bancada.md).
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/bancada/c64-rodando-rp2040.jpg" alt="COMEL PTH ligada a um monitor com o BASIC do C64 na tela"></td>
+<td width="50%"><img src="docs/images/bancada/comel-pth-montada.jpg" alt="COMEL PTH montada, vista de cima, com o Pico e os LEDs de alimentação acesos"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/bancada/teste-vga-barras.jpg" alt="Barras coloridas do firmware de teste da VGA no monitor"></td>
+<td width="50%"><img src="docs/images/bancada/comel-pth-na-caixa.jpg" alt="COMEL PTH dentro da caixa impressa em 3D"></td>
+</tr>
+</table>
+
+| Teste | Resultado |
+|---|---|
+| Fonte de 12 V, 5 V e 3,3 V | ✅ |
+| RP2040 a 252 MHz (núcleo a 1,20 V, flash a 63 MHz) | ✅ estável |
+| VGA 640 × 480 a 60 Hz: barras coloridas e as 256 cores | ✅ |
+| C64 com as Open ROMs: `READY.` e teclado USB | ✅ |
+| BASIC completo (`POKE`, `PEEK`) | ⚠️ precisa das ROMs originais no microSD; as Open ROMs ainda são incompletas |
 
 ---
 
@@ -342,6 +370,11 @@ A regra de ouro: **sem o Pico encaixado**, ligue a fonte e meça **5 V** e **12 
 | Pico (RP2040) | [`comel-rp2040.uf2`](firmware/bin/comel-rp2040.uf2) | o mais fácil de achar; som a 24 kHz |
 | Pico W / Pico 2 W | o mesmo da versão sem W | o Wi-Fi fica desligado |
 
+**Sem imagem?** Grave primeiro o firmware de teste da VGA, [`comel-teste-vga.uf2`](firmware/bin/comel-teste-vga.uf2)
+(Pico 2) ou [`comel-teste-vga-rp2040.uf2`](firmware/bin/comel-teste-vga-rp2040.uf2) (Pico): ele mostra barras coloridas
+e usa o LED do Pico para dizer se o problema está no Pico, na placa ou no monitor. Veja
+[`docs/testes-bancada.md`](docs/testes-bancada.md#firmware-de-teste-da-vga).
+
 Teclas, compilação e problemas comuns: [`firmware/README.md`](firmware/README.md) e [`docs/pico-rp2040.md`](docs/pico-rp2040.md).
 
 ### 5 · Imprimir a caixa e fechar
@@ -492,9 +525,12 @@ antes (`sudo add-apt-repository ppa:kicad/kicad-7.0-releases`).
 
 ## Limitações e pontos a confirmar
 
-- **Firmware:** compilado para o RP2350 e o RP2040 e testado no PC (boot, teclado USB, LOAD/SAVE, SID, joystick),
-  ainda não medido na placa. No RP2040 a folga de processamento é menor. A rede pela TSDA (UART0) e o drive 1541 vêm
-  depois - ver [`firmware/README.md`](firmware/README.md).
+- **Firmware:** testado na COMEL PTH com o Pico (RP2040): vídeo VGA, teclado USB e o BASIC das Open ROMs
+  ([`docs/testes-bancada.md`](docs/testes-bancada.md)). Ainda faltam na placa: ROMs originais pelo microSD, som,
+  joystick, LOAD/SAVE e o Pico 2. No RP2040 a folga de processamento é menor. A rede pela TSDA (UART0) e o drive 1541
+  vêm depois - ver [`firmware/README.md`](firmware/README.md).
+- **Monitores:** nem todo monitor aceita o sinal. Se o firmware de teste mostrar o LED piscando 1 vez por segundo e o
+  monitor disser "sem sinal", teste outro monitor antes de mexer na placa.
 - **TSDA:** o CN3 e o CN2 ainda não foram medidos. Por isso a ligação é por cabos JST, montados conforme a pinagem
   medida. Se o CN3 for RS-232, monte o MAX3232 e mude o JP1 para 2-3.
 - **Caixa 3D:** imprima primeiro a base e confira o encaixe dos conectores com a placa montada antes de imprimir a

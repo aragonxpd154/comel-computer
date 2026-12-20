@@ -32,9 +32,9 @@ viewer:          ## abre o visualizador 3D no navegador
 impressao3d:     ## gera as peças para impressora 3D (caixa compacta da COMEL PTH e joystick arcade)
 	python3 case/impressao-3d/gerar_impressao3d.py
 
-firmware:        ## compila o firmware do C64 para o Pico 2 (comel.uf2) e para o Pico RP2040 (comel-rp2040.uf2)
-	cd firmware && bash scripts/deps.sh && cmake -B build -G Ninja && cmake --build build && cp build/comel.uf2 bin/comel.uf2
-	cd firmware && cmake -B build-rp2040 -G Ninja -DCOMEL_CHIP=rp2040 && cmake --build build-rp2040 && cp build-rp2040/comel-rp2040.uf2 bin/comel-rp2040.uf2
+firmware:        ## compila o firmware do C64 e o teste de VGA para o Pico 2 e para o Pico RP2040 (firmware/bin)
+	cd firmware && bash scripts/deps.sh && cmake -B build -G Ninja && cmake --build build && cp build/comel.uf2 build/comel-teste-vga.uf2 bin/
+	cd firmware && cmake -B build-rp2040 -G Ninja -DCOMEL_CHIP=rp2040 && cmake --build build-rp2040 && cp build-rp2040/comel-rp2040.uf2 build-rp2040/comel-teste-vga-rp2040.uf2 bin/
 
 fwtest:          ## roda o emulador no PC (boot, teclado, LOAD/SAVE, SID, joystick)
 	cd firmware/tests/host && ./build.sh && $(PY) make_sd.py && ./comel_host

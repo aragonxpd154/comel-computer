@@ -214,5 +214,8 @@ Tudo fica em [`firmware/CMakeLists.txt`](../firmware/CMakeLists.txt) e
 | Monitor diz "sem sinal" com o clock em 125 MHz | o PIO divide o clock por 25,2 MHz: em 125 MHz a varredura cai para 15,6 kHz | Normal. A VGA 640 × 480 precisa dos 252 MHz (31,5 kHz de varredura horizontal) |
 | Nada acende | fonte com polaridade invertida, jumper do JP2 faltando ou chave desligada | Use fonte com centro positivo; o D8 bloqueia a inversão sem queimar nada |
 | Som falhando no RP2040 | programa muito pesado | Normal em alguns demos; no Pico 2 não acontece |
+| `?SYNTAX ERROR` no `POKE` | as Open ROMs ainda não têm o BASIC completo | Coloque as ROMs originais no microSD (`/c64/basic.bin`, `kernal.bin`, `chargen.bin`) |
+| Não sei se o problema é o Pico, a placa ou o monitor | - | Grave o [`comel-teste-vga-rp2040.uf2`](../firmware/bin/comel-teste-vga-rp2040.uf2) e siga o LED: ver [`testes-bancada.md`](testes-bancada.md#firmware-de-teste-da-vga) |
 
 Mais detalhes do firmware (teclas, LOAD/SAVE, teste no PC): [`firmware/README.md`](../firmware/README.md).
+O registro do primeiro teste na placa com o RP2040 está em [`testes-bancada.md`](testes-bancada.md).

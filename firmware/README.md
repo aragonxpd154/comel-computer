@@ -32,6 +32,11 @@ VIC-II copiados para a RAM, e sobram cerca de 8 KB dos 264 KB.
 O Pico (RP2040) usa a mesma placa e os mesmos pinos. Diferenças, compilação e problemas comuns em
 [`docs/pico-rp2040.md`](../docs/pico-rp2040.md).
 
+**Firmware de teste da VGA:** [`bin/comel-teste-vga.uf2`](bin/comel-teste-vga.uf2) (Pico 2) e
+[`bin/comel-teste-vga-rp2040.uf2`](bin/comel-teste-vga-rp2040.uf2) (Pico) mostram barras coloridas sem o emulador e
+usam o LED do Pico como diagnóstico. Código em [`tests/vga/teste_vga.c`](tests/vga/teste_vga.c); uso em
+[`docs/testes-bancada.md`](../docs/testes-bancada.md#firmware-de-teste-da-vga).
+
 ## Cartão microSD
 
 Formate em FAT32 (ou exFAT) e crie a pasta `/c64`:
