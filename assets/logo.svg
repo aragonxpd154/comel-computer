@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>COMEL: placa, processador e o cursor aceso</title>
+  <defs><linearGradient id="LAf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14183A"/><stop offset="1" stop-color="#090B1F"/></linearGradient><radialGradient id="LAb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FBBF24" stop-opacity="0.6"/><stop offset="1" stop-color="#FBBF24" stop-opacity="0"/></radialGradient></defs>
+  <rect width="512" height="512" rx="116" fill="url(#LAf)"/>
+  <rect x="84" y="116" width="344" height="280" rx="26" fill="#0F5A3C" stroke="#34D399" stroke-width="10"/>
+  <g stroke="#6EE7B7" stroke-width="8" fill="none" opacity=".7"><path d="M84 176 H150 M84 216 H150 M84 256 H150 M84 296 H150 M84 336 H150 M362 336 H428 M300 396 V360 M340 396 V360"/></g>
+  <rect x="150" y="150" width="212" height="210" rx="16" fill="#0B0E26"/>
+  <rect x="172" y="172" width="168" height="134" rx="8" fill="#4338CA"/>
+  <path d="M192 200 H262 M192 228 H300" stroke="#A5B4FC" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="206" cy="270" r="44" fill="url(#LAb)"/><rect x="192" y="252" width="26" height="34" fill="#FEF3C7"/>
+  <circle cx="394" cy="150" r="11" fill="#FBBF24"/><circle cx="118" cy="362" r="11" fill="#FBBF24"/>
+</svg>

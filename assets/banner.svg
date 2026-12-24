@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <radialGradient id="OLglow" cx="0.72" cy="0.38" r="0.6"><stop offset="0" stop-color="#14532D" stop-opacity="0.75"/><stop offset="1" stop-color="#070918" stop-opacity="0"/></radialGradient>
+    <pattern id="OLpontos" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1E2250"/></pattern>
+  </defs>
+  <rect width="1280" height="640" fill="#070918"/>
+  <rect width="1280" height="640" fill="url(#OLglow)"/>
+  <rect width="1280" height="640" fill="url(#OLpontos)" opacity="0.7"/>
+  <svg x="110" y="170" width="300" height="300" viewBox="0 0 512 512" >
+  <title>COMEL: placa, processador e o cursor aceso</title>
+  <defs><linearGradient id="LAf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14183A"/><stop offset="1" stop-color="#090B1F"/></linearGradient><radialGradient id="LAb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FBBF24" stop-opacity="0.6"/><stop offset="1" stop-color="#FBBF24" stop-opacity="0"/></radialGradient></defs>
+  <rect width="512" height="512" rx="116" fill="url(#LAf)"/>
+  <rect x="84" y="116" width="344" height="280" rx="26" fill="#0F5A3C" stroke="#34D399" stroke-width="10"/>
+  <g stroke="#6EE7B7" stroke-width="8" fill="none" opacity=".7"><path d="M84 176 H150 M84 216 H150 M84 256 H150 M84 296 H150 M84 336 H150 M362 336 H428 M300 396 V360 M340 396 V360"/></g>
+  <rect x="150" y="150" width="212" height="210" rx="16" fill="#0B0E26"/>
+  <rect x="172" y="172" width="168" height="134" rx="8" fill="#4338CA"/>
+  <path d="M192 200 H262 M192 228 H300" stroke="#A5B4FC" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="206" cy="270" r="44" fill="url(#LAb)"/><rect x="192" y="252" width="26" height="34" fill="#FEF3C7"/>
+  <circle cx="394" cy="150" r="11" fill="#FBBF24"/><circle cx="118" cy="362" r="11" fill="#FBBF24"/>
+</svg>
+  <text x="472" y="282" font-family="Inter Display" font-weight="700" font-size="150" fill="#EEF0FF" letter-spacing="-5.0">comel<tspan fill="#FBBF24">.</tspan></text>
+  <text x="476" y="350" font-family="Inter" font-size="30" fill="#A9AFD6">Um Commodore 64 num Raspberry Pi Pico:</text>
+  <text x="476" y="392" font-family="Inter" font-size="30" fill="#A9AFD6">placa, firmware, caixa 3D, joystick e livro.</text>
+  <rect x="476" y="430" width="270" height="58" rx="10" fill="#0E1233" stroke="#2B3170"/>
+  <text x="498" y="468" font-family="DejaVu Sans Mono" font-size="25" fill="#A5B4FC">RP2350 | RP2040</text>
+  <text x="771" y="468" font-family="Inter" font-size="22" fill="#6B72A8">KiCad · VGA · USB · BASIC V2</text>
+  <g transform="translate(1062 552) scale(0.2)"><path d="M110 60 L128 34 L146 60 L156 200 H100 Z" fill="#EEF0FF"/>
+  <path d="M128 34 L146 60 L156 200 H128 Z" fill="#A9AFD6"/>
+  <rect x="84" y="208" width="88" height="16" rx="5" fill="#EEF0FF"/>
+  <g fill="none" stroke="#FBBF24" stroke-width="10" stroke-linecap="round">
+    <path d="M88 26 A 44 44 0 0 0 88 78"/><path d="M168 26 A 44 44 0 0 1 168 78"/>
+    <path d="M62 8 A 74 74 0 0 0 62 96" opacity=".55"/><path d="M194 8 A 74 74 0 0 1 194 96" opacity=".55"/>
+  </g></g>
+  <text x="1112" y="588" font-family="Inter Display" font-weight="700" font-size="30" fill="#EEF0FF">Obel<tspan fill="#FBBF24">Lab</tspan></text>
+</svg>

@@ -1,46 +1,16 @@
 <p align="center">
-  <img src="docs/images/gif/comel-mesa.gif" alt="COMEL: a caixa impressa em 3D ligada a um monitor VGA de 11,6 polegadas, com o BASIC do Commodore 64 na tela" width="92%">
-</p>
-
-<h1 align="center">COMEL</h1>
-
-<p align="center">
-  <b>Um Commodore 64 de verdade, rodando num Raspberry Pi Pico.</b><br>
-  BASIC V2 · monitor VGA · teclado USB · som do SID · microSD · joystick arcade · porta para a rede
+  <img src="assets/banner.png" alt="COMEL: um Commodore 64 num Raspberry Pi Pico, com placa, firmware, caixa 3D, joystick e livro" width="100%">
 </p>
 
 <p align="center">
-  <img alt="KiCad 7" src="https://img.shields.io/badge/KiCad-7.0-314cb0?logo=kicad&logoColor=white">
-  <img alt="DRC" src="https://img.shields.io/badge/DRC-0%20viola%C3%A7%C3%B5es-1baf7a">
-  <img alt="Netlist" src="https://img.shields.io/badge/netlist-verificado-1baf7a">
-  <img alt="RP2350" src="https://img.shields.io/badge/Pico%202-RP2350-c51a4a?logo=raspberrypi&logoColor=white">
-  <img alt="RP2040" src="https://img.shields.io/badge/Pico-RP2040-c51a4a?logo=raspberrypi&logoColor=white">
-  <img alt="PTH" src="https://img.shields.io/badge/placa-PTH%20para%20soldar%20em%20casa-1baf7a">
-  <img alt="Impressão 3D" src="https://img.shields.io/badge/caixa-impressa%20em%203D-d6ac48">
-  <img alt="Testado na placa" src="https://img.shields.io/badge/testado%20na%20placa-RP2040%20%C2%B7%20VGA%20%C2%B7%20USB-1baf7a">
-  <img alt="Licença" src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-d6ac48">
+  <img src="https://img.shields.io/badge/vers%C3%A3o-2.1.0-4F46E5" alt="Versão 2.1.0">
+  <img src="https://img.shields.io/badge/Pico%202%20%7C%20Pico-RP2350%20%7C%20RP2040-C51A4A?logo=raspberrypi&logoColor=white" alt="Raspberry Pi Pico 2 e Pico">
+  <img src="https://img.shields.io/badge/KiCad-7-314CB0?logo=kicad&logoColor=white" alt="KiCad 7">
+  <img src="https://img.shields.io/badge/DRC-0%20viola%C3%A7%C3%B5es-2DD4BF" alt="DRC sem violações">
+  <img src="https://img.shields.io/badge/placa-PTH%20para%20soldar%20em%20casa-2DD4BF" alt="Placa PTH para soldar em casa">
+  <img src="https://img.shields.io/badge/testado-RP2040%20%7C%20VGA%20%7C%20USB-FBBF24" alt="Testado na placa com RP2040, VGA e USB">
+  <img src="https://img.shields.io/badge/licen%C3%A7a-GPL%20v3-9FB7C2" alt="GPL v3">
 </p>
-
-<p align="center">
-  <a href="https://aragonxpd154.github.io/comel-computer/"><img alt="Abrir o visualizador 3D" src="https://img.shields.io/badge/%F0%9F%A7%8A%20abrir%20o%20visualizador%203D-0e1411?style=for-the-badge"></a>
-  <a href="https://loja.uiclap.com/titulo/ua233093"><img alt="Comprar o livro impresso" src="https://img.shields.io/badge/%F0%9F%9B%92%20comprar%20o%20livro-d6ac48?style=for-the-badge"></a>
-  <a href="https://heyzine.com/flip-book/0d52b7bbd3.html"><img alt="Ler o livro online" src="https://img.shields.io/badge/%F0%9F%93%96%20ler%20online-314cb0?style=for-the-badge"></a>
-</p>
-
----
-
-## Sumário
-
-| Para conhecer | Para construir | Para ir além |
-|---|---|---|
-| [O COMEL em 1 minuto](#o-comel-em-1-minuto) | [COMEL PTH, a placa para soldar em casa](#comel-pth---a-placa-para-soldar-em-casa) | [COMEL SMD, a versão compacta](#comel-smd---a-versão-compacta) |
-| [Veja a montagem](#veja-a-montagem) · [Testada na bancada](#testada-na-bancada) | [Caixa impressa em 3D e monitor](#caixa-impressa-em-3d-e-monitor) | [TSDA 4011R1, a porta para a rede](#tsda-4011r1---a-porta-para-a-rede) |
-| [Como funciona por dentro](#como-funciona-por-dentro) | [Joystick arcade e COMEL JOY](#joystick-arcade-e-comel-joy) | [Pipeline reprodutível](#pipeline-reprodutível) |
-| [O livro](#o-livro) | [Guia passo a passo](#guia-passo-a-passo) | [Limitações](#limitações-e-pontos-a-confirmar) · [Referências](#referências) |
-
----
-
-## O COMEL em 1 minuto
 
 O **COMEL** recria um **Commodore 64**, o modelo de computador mais vendido da história, numa placa de circuito que qualquer um
 pode fabricar e soldar. Um **Raspberry Pi Pico 2** (ou o Pico original) emula o processador 6510, o chip de vídeo
@@ -49,18 +19,31 @@ num **cartão microSD** e o joystick é o do padrão **Atari/C64** (DB9).
 
 Liga, aparece o `READY.` e você está no BASIC V2 de 1982.
 
-| | O que é | Onde está |
-|:---:|---|---|
-| 🟩 | **COMEL PTH** - a placa principal, **só com furo passante** e peças fáceis de achar no Brasil. Saída VGA, uma fonte de 12 V, montagem em **10 etapas testáveis**. 160 × 100 mm | [`docs/comel-pth.md`](docs/comel-pth.md) |
-| 📦 | **Caixa impressa em 3D** - 166,8 × 132,3 × 37 mm, imprime **sem suporte** numa mesa de 220 × 220 mm | [`case/impressao-3d`](case/impressao-3d) |
-| 🕹️ | **Joystick arcade** impresso + placa **COMEL JOY** (72 × 32 mm) com DB9 | [`docs/comel-joy.md`](docs/comel-joy.md) |
-| 💾 | **Firmware pronto** para gravar: [`comel.uf2`](firmware/bin/comel.uf2) (Pico 2) e [`comel-rp2040.uf2`](firmware/bin/comel-rp2040.uf2) (Pico) | [`firmware`](firmware) |
-| 🟦 | **COMEL SMD** - a mesma máquina em 132 × 64 mm, pronta para a montagem SMT da JLCPCB | [`hardware/comel`](hardware/comel) |
-| 🏭 | Gerbers, furação, BOM, lista de compras, pick-and-place, STEP e PDFs de cada placa | `hardware/*/fab` |
-| 🧊 | Visualizador 3D interativo, com as placas, a caixa, o monitor e o joystick | [abrir](https://aragonxpd154.github.io/comel-computer/) |
-| 📖 | **Livro do projeto**, do primeiro cálculo ao `READY.` na tela | [impresso](https://loja.uiclap.com/titulo/ua233093) · [online](https://heyzine.com/flip-book/0d52b7bbd3.html) |
+<p align="center">
+  <b><a href="https://aragonxpd154.github.io/comel-computer/">Abrir em 3D</a></b> · <b><a href="https://loja.uiclap.com/titulo/ua233093">Comprar o livro</a></b> · <b><a href="https://heyzine.com/flip-book/0d52b7bbd3.html">Ler o livro online</a></b>
+</p>
 
----
+<p align="center">
+  <img src="docs/images/gif/comel-mesa.gif" alt="COMEL na caixa impressa em 3D, ligada a um monitor VGA com o BASIC do Commodore 64 na tela" width="100%"><br>
+  <sub>A COMEL PTH na caixa impressa, ligada a um monitor VGA comum.</sub>
+</p>
+
+<p align="center">
+  <a href="#testada-na-bancada">Testada na bancada</a> · <a href="#como-funciona-por-dentro">Como funciona</a> · <a href="#comel-pth-a-placa-para-soldar-em-casa">Placa PTH</a> · <a href="#caixa-impressa-em-3d-e-monitor">Caixa 3D</a> · <a href="#joystick-arcade-e-comel-joy">Joystick</a> · <a href="#guia-passo-a-passo">Guia passo a passo</a> · <a href="#o-livro">Livro</a> · <a href="#problemas-comuns">Problemas comuns</a> · <a href="#desenvolvimento">Desenvolvimento</a>
+</p>
+
+## O que é
+
+| O que é | Onde está |
+|---|---|
+| **COMEL PTH:** a placa principal, **só com furo passante** e peças fáceis de achar no Brasil. Saída VGA, uma fonte de 12 V, montagem em **10 etapas testáveis**. 160 × 100 mm | [`docs/comel-pth.md`](docs/comel-pth.md) |
+| **Caixa impressa em 3D:** 166,8 × 132,3 × 37 mm, imprime **sem suporte** numa mesa de 220 × 220 mm | [`case/impressao-3d`](case/impressao-3d) |
+| **Joystick arcade** impresso + placa **COMEL JOY** (72 × 32 mm) com DB9 | [`docs/comel-joy.md`](docs/comel-joy.md) |
+| **Firmware pronto** para gravar: [`comel.uf2`](firmware/bin/comel.uf2) (Pico 2) e [`comel-rp2040.uf2`](firmware/bin/comel-rp2040.uf2) (Pico) | [`firmware`](firmware) |
+| **COMEL SMD:** a mesma máquina em 132 × 64 mm, pronta para a montagem SMT da JLCPCB | [`hardware/comel`](hardware/comel) |
+| Gerbers, furação, BOM, lista de compras, pick-and-place, STEP e PDFs de cada placa | `hardware/*/fab` |
+| Visualizador 3D interativo, com as placas, a caixa, o monitor e o joystick | [abrir](https://aragonxpd154.github.io/comel-computer/) |
+| **Livro do projeto**, do primeiro cálculo ao `READY.` na tela | [impresso](https://loja.uiclap.com/titulo/ua233093) · [online](https://heyzine.com/flip-book/0d52b7bbd3.html) |
 
 ## Veja a montagem
 
@@ -70,8 +53,6 @@ Liga, aparece o `READY.` e você está no BASIC V2 de 1982.
 
 A placa COMEL PTH desce nos 4 pinos da base, a tampa fecha com o pino do reset, entram o cabo VGA e a fonte de 12 V,
 e o monitor acende no BASIC. Nada de tensão de rede dentro da caixa: a fonte fica do lado de fora.
-
----
 
 ## Testada na bancada
 
@@ -92,13 +73,11 @@ ainda falta testar, está em [`docs/testes-bancada.md`](docs/testes-bancada.md).
 
 | Teste | Resultado |
 |---|---|
-| Fonte de 12 V, 5 V e 3,3 V | ✅ |
-| RP2040 a 252 MHz (núcleo a 1,20 V, flash a 63 MHz) | ✅ estável |
-| VGA 640 × 480 a 60 Hz: barras coloridas e as 256 cores | ✅ |
-| C64 com as Open ROMs: `READY.` e teclado USB | ✅ |
-| BASIC completo (`POKE`, `PEEK`) | ⚠️ precisa das ROMs originais no microSD; as Open ROMs ainda são incompletas |
-
----
+| Fonte de 12 V, 5 V e 3,3 V | aprovado |
+| RP2040 a 252 MHz (núcleo a 1,20 V, flash a 63 MHz) | aprovado, estável |
+| VGA 640 × 480 a 60 Hz: barras coloridas e as 256 cores | aprovado |
+| C64 com as Open ROMs: `READY.` e teclado USB | aprovado |
+| BASIC completo (`POKE`, `PEEK`) | precisa das ROMs originais no microSD; as Open ROMs ainda são incompletas |
 
 ## Como funciona por dentro
 
@@ -227,9 +206,7 @@ fonte 12 V ── P4 ── chave LIGA ── F2 2 A ── 1N5822 ──┬─�
 
 O mesmo mapa vale para as duas placas, para o Pico 2 e para o Pico, e está em [`firmware/pinagem.h`](firmware/pinagem.h).
 
----
-
-## COMEL PTH - a placa para soldar em casa
+## COMEL PTH: a placa para soldar em casa
 
 <table>
 <tr>
@@ -245,18 +222,16 @@ e DB9/DB15 de 90° e um módulo microSD comum. **O firmware é o mesmo da versã
 
 | Por que ela é boa para começar | |
 |---|---|
-| 🔧 **Solda com ferro comum** | nada de SMD; placa de 160 × 100 mm com espaço para as mãos |
-| 🧪 **10 etapas testáveis** | energia, Pico, vídeo, teclado, som, microSD, joystick, tela, serial e caixa; cada etapa liga e é testada sozinha |
-| 🛒 **Compra aos poucos** | [lista de compras por etapa](hardware/comel-pth/fab/comel-pth-lista-de-compras.csv), com coluna para marcar o que já tem |
-| 🖥️ **VGA para monitor** | DB15 fêmea na traseira (J15); a tela de 7" no IDC 2×5 (J1) é opcional |
-| 🔌 **Uma fonte só** | 12 V / 2 A com plug P4; os 5 V saem do LM2596 na placa |
+| **Solda com ferro comum** | nada de SMD; placa de 160 × 100 mm com espaço para as mãos |
+| **10 etapas testáveis** | energia, Pico, vídeo, teclado, som, microSD, joystick, tela, serial e caixa; cada etapa liga e é testada sozinha |
+| **Compra aos poucos** | [lista de compras por etapa](hardware/comel-pth/fab/comel-pth-lista-de-compras.csv), com coluna para marcar o que já tem |
+| **VGA para monitor** | DB15 fêmea na traseira (J15); a tela de 7" no IDC 2×5 (J1) é opcional |
+| **Uma fonte só** | 12 V / 2 A com plug P4; os 5 V saem do LM2596 na placa |
 
 <p align="center"><img src="docs/images/comel-pth-schematic.png" alt="Esquemático da COMEL PTH" width="100%"></p>
 <p align="center"><sub>Esquemático: <a href="docs/images/comel-pth-schematic.svg">SVG vetorial</a> · <a href="hardware/comel-pth/fab/comel-pth-schematic.pdf">PDF</a> · desenho de montagem em <a href="hardware/comel-pth/fab/comel-pth-assembly.pdf">PDF</a></sub></p>
 
 Guia completo, com compras, montagem e teste de cada etapa: **[`docs/comel-pth.md`](docs/comel-pth.md)**.
-
----
 
 ## Caixa impressa em 3D e monitor
 
@@ -287,8 +262,6 @@ STLs em [`case/impressao-3d/stl`](case/impressao-3d/stl). Configuração de impr
 [`case/impressao-3d/README.md`](case/impressao-3d/README.md). As peças são geradas da placa roteada: mudou a placa,
 rode `make impressao3d` e os furos acompanham.
 
----
-
 ## Joystick arcade e COMEL JOY
 
 <table>
@@ -310,32 +283,6 @@ extensor DB9 macho-fêmea reto**, sem solda no cabo.
 
 Teste no BASIC (com as ROMs originais no cartão) com `PRINT PEEK(56320)`: 127 parado, 126 cima, 125 baixo, 123 esquerda, 119 direita, 111 tiro.
 Guia completo: **[`docs/comel-joy.md`](docs/comel-joy.md)**.
-
----
-
-## O livro
-
-<table>
-<tr>
-<td width="30%"><a href="https://loja.uiclap.com/titulo/ua233093"><img src="docs/images/livro-capa.jpg" alt="Capa do livro COMEL - Construindo um Commodore 64 com Raspberry Pi Pico"></a></td>
-<td>
-
-### COMEL - Construindo um Commodore 64 com Raspberry Pi Pico
-
-O projeto inteiro explicado em ordem, do primeiro cálculo ao `READY.` na tela: como o C64 funcionava, cada bloco do
-circuito com as contas, o roteamento da placa, a compra das peças, a montagem etapa por etapa com os testes, o
-firmware, a caixa impressa em 3D e o joystick.
-
-- 116 páginas · 16 × 23 cm · edição 1.1 (2026)
-
-<a href="https://loja.uiclap.com/titulo/ua233093"><img alt="Comprar o livro impresso na UICLAP" src="https://img.shields.io/badge/%F0%9F%9B%92%20comprar%20na%20UICLAP-d6ac48?style=for-the-badge"></a>
-<a href="https://heyzine.com/flip-book/0d52b7bbd3.html"><img alt="Ler o livro online" src="https://img.shields.io/badge/%F0%9F%93%96%20ler%20online-314cb0?style=for-the-badge"></a>
-
-</td>
-</tr>
-</table>
-
----
 
 ## Guia passo a passo
 
@@ -390,9 +337,19 @@ Imprima a base, a tampa e o pino do reset ([`case/impressao-3d/stl`](case/impres
 RUN
 ```
 
----
+## Lista de materiais
 
-## COMEL SMD - a versão compacta
+| Placa | Posições | Arquivos |
+|---|:---:|---|
+| COMEL PTH | 85 | [BOM](hardware/comel-pth/fab/comel-pth-bom.csv) · [por referência](hardware/comel-pth/fab/comel-pth-parts.csv) · [**lista de compras por etapa**](hardware/comel-pth/fab/comel-pth-lista-de-compras.csv) |
+| COMEL JOY | 7 | [BOM](hardware/comel-joy/fab/comel-joy-bom.csv) · [por referência](hardware/comel-joy/fab/comel-joy-parts.csv) · [compras e montagem](docs/comel-joy.md#compras) |
+| COMEL SMD | 85 | [BOM](hardware/comel/fab/comel-bom.csv) · [por referência](hardware/comel/fab/comel-parts.csv) · [pick-and-place](hardware/comel/fab/comel-pos.csv) |
+
+Fora das placas: Raspberry Pi Pico 2 (ou Pico) + 2 barras fêmea 1×20 · fonte 12 V / 2 A com plug P4 · monitor VGA e
+cabo VGA · teclado USB · módulo microSD SPI e cartão · jack P2 de painel · chave gangorra KCD1 · LED de 5 mm · caixa
+impressa e parafusos M3 autoatarraxantes · joystick (o arcade impresso ou um Atari/C64).
+
+## COMEL SMD: a versão compacta
 
 <table>
 <tr>
@@ -440,27 +397,11 @@ Para a JLCPCB: [`comel-jlcpcb-bom.csv`](hardware/comel/fab/comel-jlcpcb-bom.csv)
 pontos de teste, o jumper de solda e as peças da RS-232 opcional.
 
 <p align="center"><img src="docs/images/comel-schematic.png" alt="Esquemático da placa COMEL SMD" width="100%"></p>
-<p align="center"><sub>Esquemático em blocos funcionais - <a href="docs/images/comel-schematic.svg">SVG</a> · <a href="hardware/comel/fab/comel-schematic.pdf">PDF</a></sub></p>
+<p align="center"><sub>Esquemático em blocos funcionais: <a href="docs/images/comel-schematic.svg">SVG</a> · <a href="hardware/comel/fab/comel-schematic.pdf">PDF</a></sub></p>
 
 </details>
 
----
-
-## Lista de materiais
-
-| Placa | Posições | Arquivos |
-|---|:---:|---|
-| COMEL PTH | 85 | [BOM](hardware/comel-pth/fab/comel-pth-bom.csv) · [por referência](hardware/comel-pth/fab/comel-pth-parts.csv) · [**lista de compras por etapa**](hardware/comel-pth/fab/comel-pth-lista-de-compras.csv) |
-| COMEL JOY | 7 | [BOM](hardware/comel-joy/fab/comel-joy-bom.csv) · [por referência](hardware/comel-joy/fab/comel-joy-parts.csv) · [compras e montagem](docs/comel-joy.md#compras) |
-| COMEL SMD | 85 | [BOM](hardware/comel/fab/comel-bom.csv) · [por referência](hardware/comel/fab/comel-parts.csv) · [pick-and-place](hardware/comel/fab/comel-pos.csv) |
-
-Fora das placas: Raspberry Pi Pico 2 (ou Pico) + 2 barras fêmea 1×20 · fonte 12 V / 2 A com plug P4 · monitor VGA e
-cabo VGA · teclado USB · módulo microSD SPI e cartão · jack P2 de painel · chave gangorra KCD1 · LED de 5 mm · caixa
-impressa e parafusos M3 autoatarraxantes · joystick (o arcade impresso ou um Atari/C64).
-
----
-
-## TSDA 4011R1 - a porta para a rede
+## TSDA 4011R1: a porta para a rede
 
 | Foto | Reconstrução 3D |
 |:---:|:---:|
@@ -473,9 +414,55 @@ programa BASIC, como uma BBS dos anos 80. É opcional; a COMEL funciona sem ela.
 Digi Connect ME (Ethernet ⇄ serial TTL) → MAX3243C (TTL ⇄ RS-232) → DB9 e header CN3, com regulador TPS7333 no verso
 e um relé Axicom P2 de contato seco. Engenharia reversa completa em [`docs/tsda-4011r1.md`](docs/tsda-4011r1.md).
 
----
+## O livro
 
-## Pipeline reprodutível
+<table>
+<tr>
+<td width="30%"><a href="https://loja.uiclap.com/titulo/ua233093"><img src="docs/images/livro-capa.jpg" alt="Capa do livro COMEL - Construindo um Commodore 64 com Raspberry Pi Pico"></a></td>
+<td>
+
+### COMEL - Construindo um Commodore 64 com Raspberry Pi Pico
+
+O projeto inteiro explicado em ordem, do primeiro cálculo ao `READY.` na tela: como o C64 funcionava, cada bloco do
+circuito com as contas, o roteamento da placa, a compra das peças, a montagem etapa por etapa com os testes, o
+firmware, a caixa impressa em 3D e o joystick.
+
+- 116 páginas · 16 × 23 cm · edição 1.1 (2026)
+
+**[Comprar o livro impresso](https://loja.uiclap.com/titulo/ua233093)** · **[Ler online](https://heyzine.com/flip-book/0d52b7bbd3.html)**
+
+</td>
+</tr>
+</table>
+
+## Problemas comuns
+
+| Sintoma | Solução |
+|---|---|
+| Não aparece imagem | grave o [firmware de teste da VGA](docs/testes-bancada.md#firmware-de-teste-da-vga): ele diz se o problema está no Pico, na placa ou no monitor |
+| O monitor diz "sem sinal", mas o LED do teste pisca 1 vez por segundo | nem todo monitor aceita o sinal; teste outro antes de mexer na placa |
+| `POKE` e `PEEK` não funcionam | as Open ROMs são incompletas; ponha as suas ROMs na pasta `/c64` do microSD |
+| Não sei qual `.uf2` gravar | `comel.uf2` no Pico 2 (disco `RP2350`) e `comel-rp2040.uf2` no Pico (disco `RPI-RP2`) |
+| O encaixe da tampa ficou justo | imprima a base primeiro e confira os conectores; a tolerância varia com a impressora |
+
+## Limitações e pontos a confirmar
+
+- **Firmware:** testado na COMEL PTH com o Pico (RP2040): vídeo VGA, teclado USB e o BASIC das Open ROMs
+  ([`docs/testes-bancada.md`](docs/testes-bancada.md)). Ainda faltam na placa: ROMs originais pelo microSD, som,
+  joystick, LOAD/SAVE e o Pico 2. No RP2040 a folga de processamento é menor. A rede pela TSDA (UART0) e o drive 1541
+  vêm depois; veja [`firmware/README.md`](firmware/README.md).
+- **Monitores:** nem todo monitor aceita o sinal. Se o firmware de teste mostrar o LED piscando 1 vez por segundo e o
+  monitor disser "sem sinal", teste outro monitor antes de mexer na placa.
+- **TSDA:** o CN3 e o CN2 ainda não foram medidos. Por isso a ligação é por cabos JST, montados conforme a pinagem
+  medida. Se o CN3 for RS-232, monte o MAX3232 e mude o JP1 para 2-3.
+- **Caixa 3D:** imprima primeiro a base e confira o encaixe dos conectores com a placa montada antes de imprimir a
+  tampa; tolerâncias variam de impressora para impressora.
+- **Modelo 3D do Pico:** simplificado (o KiCad 7 não traz o Pico); a TSDA foi reconstruída pelas fotos.
+- **ROMs do C64:** as originais têm direitos autorais; o firmware vem com as Open ROMs do MEGA65.
+
+## Desenvolvimento
+
+### Pipeline reprodutível
 
 Nada aqui foi desenhado à mão no KiCad: **um arquivo Python descreve os circuitos** e o resto é gerado. Mudou um
 componente, rode de novo e saem esquemático, placa roteada, arquivos de fábrica, imagens, GIFs e a caixa 3D.
@@ -521,35 +508,21 @@ make help         # lista todos os alvos
 Testado em **Ubuntu 24.04** (KiCad 7.0.11). No **Zorin OS 17** / Ubuntu 22.04, instale o KiCad 7 pelo PPA oficial
 antes (`sudo add-apt-repository ppa:kicad/kicad-7.0-releases`).
 
----
-
-## Limitações e pontos a confirmar
-
-- **Firmware:** testado na COMEL PTH com o Pico (RP2040): vídeo VGA, teclado USB e o BASIC das Open ROMs
-  ([`docs/testes-bancada.md`](docs/testes-bancada.md)). Ainda faltam na placa: ROMs originais pelo microSD, som,
-  joystick, LOAD/SAVE e o Pico 2. No RP2040 a folga de processamento é menor. A rede pela TSDA (UART0) e o drive 1541
-  vêm depois - ver [`firmware/README.md`](firmware/README.md).
-- **Monitores:** nem todo monitor aceita o sinal. Se o firmware de teste mostrar o LED piscando 1 vez por segundo e o
-  monitor disser "sem sinal", teste outro monitor antes de mexer na placa.
-- **TSDA:** o CN3 e o CN2 ainda não foram medidos. Por isso a ligação é por cabos JST, montados conforme a pinagem
-  medida. Se o CN3 for RS-232, monte o MAX3232 e mude o JP1 para 2-3.
-- **Caixa 3D:** imprima primeiro a base e confira o encaixe dos conectores com a placa montada antes de imprimir a
-  tampa; tolerâncias variam de impressora para impressora.
-- **Modelo 3D do Pico:** simplificado (o KiCad 7 não traz o Pico); a TSDA foi reconstruída pelas fotos.
-- **ROMs do C64:** as originais têm direitos autorais; o firmware vem com as Open ROMs do MEGA65.
-
----
-
 ## Referências
 
-- Raspberry Pi - [Pico 2 datasheet](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf) · [Pico datasheet](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf)
-- Frank Bösing - [Teensy64](https://github.com/FrankBoesing/Teensy64) · Jean-Marc Harvengt - [MCUME](https://github.com/Jean-MarcHarvengt/MCUME)
-- Dag Lem - reSID · sekigon-gonnoc - [Pico-PIO-USB](https://github.com/sekigon-gonnoc/Pico-PIO-USB) · [TinyUSB](https://github.com/hathach/tinyusb)
-- MEGA65 - [Open ROMs](https://github.com/MEGA65/open-roms)
-- Digi - Digi Connect ME Hardware Reference · Texas Instruments - MAX3243C, MAX3232, TPS7333, LM2596
+- Raspberry Pi: [Pico 2 datasheet](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf) · [Pico datasheet](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf)
+- Frank Bösing: [Teensy64](https://github.com/FrankBoesing/Teensy64) · Jean-Marc Harvengt: [MCUME](https://github.com/Jean-MarcHarvengt/MCUME)
+- Dag Lem: reSID · sekigon-gonnoc: [Pico-PIO-USB](https://github.com/sekigon-gonnoc/Pico-PIO-USB) · [TinyUSB](https://github.com/hathach/tinyusb)
+- MEGA65: [Open ROMs](https://github.com/MEGA65/open-roms)
+- Digi: Digi Connect ME Hardware Reference · Texas Instruments: MAX3243C, MAX3232, TPS7333, LM2596
 - [Freerouting](https://github.com/freerouting/freerouting) · [three.js](https://threejs.org/) · [manifold3d](https://github.com/elalish/manifold) · KiCad 7
 
 ## Licença
 
-[GPL-3.0](LICENSE) - Marcos Santos ([github.com/aragonxpd154](https://github.com/aragonxpd154)).
+Código e hardware sob a [GPL versão 3](LICENSE).
 Mesmo fluxo de projeto do [PFC-circuit](https://github.com/aragonxpd154/PFC-circuit).
+
+<p align="center">
+  <img src="assets/obellab.png" alt="ObelLab: radiodifusão, redes e eletrônica" width="340"><br>
+  <sub>© 2026 <a href="https://github.com/aragonxpd154">Marcos Santos</a> · ObelLab</sub>
+</p>
